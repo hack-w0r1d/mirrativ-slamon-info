@@ -111,4 +111,8 @@ const TRAINER_DATA = [
     name: 'ラフリィ',
     growth: { hp: 1, atk: 2, def: 2, spd: 5 },
   },
+  {
+    name: 'ラピピ',
+    growth: { hp: 1, atk: 1, def: 0, spd: 4 },
+  },
 ];
