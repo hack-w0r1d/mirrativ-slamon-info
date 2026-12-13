@@ -135,3 +135,46 @@ const BOSS_DATA = [
     ],
   },
 ];
+
+// ボス討伐の報酬。results は [勝利(リーダー生還), 勝利(生還ボーナスなし), 失敗] の順
+// gold: ゴル、statue: 金のぶる太像の個数(なしは0)
+// eggs: 'egg'(タマゴ) 'silverEgg'(銀) 'goldEgg'(金)。複数はいずれか1つ、なしは []
+// chance: true はタマゴが確率で手に入る(表では「or -」と表示)
+const BOSS_REWARD_DATA = [
+  {
+    rank: 'normal',
+    label: 'ボス',
+    results: [
+      { gold: 100, statue: 0, eggs: ['egg', 'silverEgg', 'goldEgg'] },
+      { gold: 50, statue: 0, eggs: [] },
+      { gold: 10, statue: 0, eggs: ['egg'], chance: true },
+    ],
+  },
+  {
+    rank: 'mega',
+    label: 'メガ',
+    results: [
+      { gold: 200, statue: 0, eggs: ['egg', 'silverEgg', 'goldEgg'] },
+      { gold: 100, statue: 0, eggs: ['silverEgg'], chance: true },
+      { gold: 20, statue: 0, eggs: ['silverEgg'], chance: true },
+    ],
+  },
+  {
+    rank: 'giga',
+    label: 'ギガ',
+    results: [
+      { gold: 500, statue: 1, eggs: ['silverEgg', 'goldEgg'] },
+      { gold: 250, statue: 0, eggs: ['silverEgg', 'goldEgg'] },
+      { gold: 100, statue: 0, eggs: [] },
+    ],
+  },
+  {
+    rank: 'king',
+    label: 'キング',
+    results: [
+      { gold: 5000, statue: 2, eggs: ['goldEgg'], chance: true },
+      { gold: 2500, statue: 1, eggs: ['goldEgg'], chance: true },
+      { gold: 1000, statue: 1, eggs: ['goldEgg'], chance: true },
+    ],
+  },
+];

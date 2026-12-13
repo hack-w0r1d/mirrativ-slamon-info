@@ -5,6 +5,14 @@
   const fromName = params.get('fromName');
   const fromId = params.get('fromId');
 
+  // ボス討伐の攻略情報から開いたかどうか(script.jsで保存し、index.htmlを開くと消える)
+  let fromBossInfo = false;
+  try {
+    fromBossInfo = sessionStorage.getItem('skillGroups:origin') === 'bossInfo';
+  } catch (e) {
+    // 保存できない環境では育成のスキルタブに戻る
+  }
+
   const backLink = document.getElementById('backLink');
   if (backLink) {
     if (fromType === 'monster' && fromId) {
@@ -14,6 +22,9 @@
     } else if (fromType === 'skill' && fromName) {
       backLink.href = `skill.html?name=${encodeURIComponent(fromName)}`;
       backLink.textContent = `← ${fromName}の詳細に戻る`;
+    } else if (fromBossInfo) {
+      backLink.href = `index.html?tab=boss-info&skill=${encodeURIComponent(skillName)}`;
+      backLink.textContent = '← ボス討伐の攻略情報に戻る';
     } else {
       backLink.href = skillName
         ? `index.html?tab=skill&skill=${encodeURIComponent(skillName)}`

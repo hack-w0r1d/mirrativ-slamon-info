@@ -242,6 +242,118 @@ function renderSkillGroups(groupsEl) {
 
 document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
 
+// ボス討伐の報酬表(データはbossData.js)
+// 戻り先へのスクロール位置がずれないよう、ディープリンクの処理より前に描画する
+(function () {
+  const container = document.getElementById('bossRewardTables');
+  if (!container || typeof BOSS_REWARD_DATA === 'undefined') return;
+
+  // BOSS_REWARD_DATA の results と同じ順
+  const RESULTS = [
+    { key: 'leader', label: '勝利', note: '(リーダー<wbr>生還)' },
+    { key: 'win', label: '勝利', note: '(生還<wbr>ボーナスなし)' },
+    { key: 'lose', label: '失敗', note: '' },
+  ];
+  const ITEMS = {
+    statue: { name: '金のぶる太像', src: 'images/items/buruta-statue-gold.png' },
+    egg: { name: 'タマゴ', src: 'images/items/egg.png' },
+    silverEgg: { name: '銀のタマゴ', src: 'images/items/egg-silver.png' },
+    goldEgg: { name: '金のタマゴ', src: 'images/items/egg-gold.png' },
+  };
+
+  function createItemImage(key) {
+    const { name, src } = ITEMS[key];
+    const img = document.createElement('img');
+    img.className = 'reward-item';
+    img.alt = name;
+    img.title = name;
+    img.loading = 'lazy';
+    // 画像が読み込めない場合はアイテム名を表示する
+    img.addEventListener('error', () => img.replaceWith(name));
+    img.src = src;
+    return img;
+  }
+
+  // 折り返しても「or」が行末に残らないよう、「or」と次の候補はまとめる
+  function createChoices(choices) {
+    return choices.map((choice, i) => {
+      const span = document.createElement('span');
+      span.className = 'reward-choice';
+      if (i > 0) {
+        const or = document.createElement('span');
+        or.className = 'reward-or';
+        or.textContent = 'or';
+        span.appendChild(or);
+      }
+      span.append(choice);
+      return span;
+    });
+  }
+
+  function createCell(contents) {
+    const td = document.createElement('td');
+    const box = document.createElement('div');
+    box.className = 'reward-cell';
+    box.append(...contents);
+    td.appendChild(box);
+    return td;
+  }
+
+  function createRow({ gold, statue, eggs, chance }, result) {
+    const tr = document.createElement('tr');
+    tr.className = `reward-row--${result.key}`;
+
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.innerHTML = result.note
+      ? `${result.label}<span class="reward-result-note">${result.note}</span>`
+      : result.label;
+
+    const statueContents = statue ? [createItemImage('statue'), `×${statue}`] : ['-'];
+    const eggChoices = eggs.map(createItemImage);
+    if (chance || eggChoices.length === 0) eggChoices.push('-');
+
+    tr.append(
+      th,
+      createCell([`${gold.toLocaleString('ja-JP')}G`]),
+      createCell(statueContents),
+      createCell(createChoices(eggChoices)),
+    );
+    return tr;
+  }
+
+  BOSS_REWARD_DATA.forEach((group) => {
+    const card = document.createElement('div');
+    card.className = `reward-card reward-card--${group.rank}`;
+    card.innerHTML = `
+      <h3 class="reward-card__title">${group.label}</h3>
+      <table class="reward-table">
+        <thead>
+          <tr>
+            <th scope="col">討伐結果</th>
+            <th scope="col">ゴル</th>
+            <th scope="col">金の<br>ぶる太像</th>
+            <th scope="col">タマゴ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>`;
+    card.querySelector('tbody').append(...group.results.map((reward, i) => createRow(reward, RESULTS[i])));
+    container.appendChild(card);
+  });
+})();
+
+// ボス討伐の攻略情報から開いたスキルページは、戻り先をこのタブにする(skill.jsで参照する)
+document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach((a) => {
+  a.addEventListener('click', () => {
+    try {
+      sessionStorage.setItem(SKILL_ORIGIN_KEY, 'bossInfo');
+    } catch (e) {
+      // 保存できない環境では育成のスキルタブに戻る
+    }
+  });
+});
+
 (function () {
   const monsterListEl = document.getElementById('monsterDetailList');
   if (!monsterListEl || typeof MONSTER_DATA === 'undefined') return;
@@ -713,7 +825,8 @@ document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
   }
 
   if (deepLinkSkill) {
-    const skillPanelId = deepLinkTab === 'monster-skill' ? 'tab-panel-monster-skill' : 'tab-panel-skill';
+    const SKILL_PANEL_IDS = { 'monster-skill': 'tab-panel-monster-skill', 'boss-info': 'tab-panel-boss-info' };
+    const skillPanelId = SKILL_PANEL_IDS[deepLinkTab] || 'tab-panel-skill';
     const skillLinks = document.querySelectorAll(`#${skillPanelId} a[href^="skill.html?name="]`);
     skillLinks.forEach((link) => {
       const linkParams = new URLSearchParams(link.getAttribute('href').split('?')[1]);
