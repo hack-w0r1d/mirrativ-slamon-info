@@ -953,7 +953,7 @@ document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
   }
 
   function formatCost(cost) {
-    return `🪙${cost.gold.toLocaleString()}　金ぶる${cost.statue}個`;
+    return `${cost.gold.toLocaleString()}G + 金ぶる${cost.statue}個`;
   }
 
   const targets = {};
