@@ -56,8 +56,8 @@
   typeEl.textContent = skill.type || '';
   typeEl.dataset.skillType = skill.type || '';
 	heartCostEl.textContent = typeof skill.heartCost === 'number'
-  ? `❤️${skill.heartCost}`
-  : '❤️-';
+  ? `♥️${skill.heartCost}`
+  : '♥️-';
 
   const learners = MONSTER_DATA.filter((m) => m.skills.includes(skill.name));
 

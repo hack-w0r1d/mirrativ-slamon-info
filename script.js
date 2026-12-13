@@ -296,7 +296,7 @@ document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
 })();
 
 // 変動値(♥️+3 など)を色分けする。🔀のダイス化より前に実行する必要がある
-// 良い変化(🍪は-、それ以外は+)は赤、悪い変化(🍪は+、それ以外は-)は水色
+// 良い変化(🍪は-、それ以外は+)は緑、悪い変化(🍪は+、それ以外は-)は赤
 (function () {
   const VALUE_REGEX = /(♥\uFE0F?|🍪|🔀|🔥|\*\uFE0F?\u20E3|🗡\uFE0F?)([+-])\d+/gu;
 

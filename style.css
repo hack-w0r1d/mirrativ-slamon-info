@@ -232,10 +232,6 @@ nav.footer__links {
   font-weight: bold;
 }
 
-.tabs__panel--no-sub {
-  padding-top: 14px;
-}
-
 .tabs__nav--sub,
 .tabs__nav--third {
   position: sticky;
@@ -459,10 +455,6 @@ nav.footer__links {
   font-size: 14px;
 }
 
-.exam-calc__field--plain label {
-  font-size: 16px;
-}
-
 .exam-calc__field select {
   background: #2d2d2d;
   color: #fff;
@@ -676,7 +668,7 @@ nav.footer__links {
   color: #ccc;
 }
 
-/* 変動値の色分け。良い変化は赤、悪い変化は水色 */
+/* 変動値の色分け。良い変化は緑、悪い変化は赤 */
 .event-effect--good {
   color: #7cfc00;
 }
