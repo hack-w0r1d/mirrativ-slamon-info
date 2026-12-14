@@ -17,7 +17,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=1.6.8">
+    <link rel="stylesheet" href="style.css?v=1.6.9">
     <title>スラモン攻略メモ｜Mirrativ スラモンの育成・イベント・ボス討伐情報</title>
     <meta name="description" content="Mirrativのライブゲーム「スラモン」の攻略メモ。選択イベントの選択肢と報酬、トレーニング、アイテム、試験、スキル、加護、モンスター、ボス討伐のステータスをまとめています。">
     <link rel="canonical" href="https://slamon-info.cieln.com/">
@@ -75,7 +75,7 @@
           <br>
           <div id="eventChoiceList">
             <div class="event-list-header">
-              <span>【選択イベント一覧】</span>
+              <h2 class="section-title">選択イベント一覧</h2>
               <button type="button" class="heart-filter" id="heartOnlyToggle" aria-pressed="false">♥️のみ表示する</button>
             </div>
             <table class="event-table">
@@ -362,7 +362,7 @@
             </table>
           </div>
           <br>
-          【メタボ専用イベント】<br>
+          <h2 class="section-title">メタボ専用イベント</h2>
           <table class="event-table">
             <thead>
               <tr><th>イベント</th><th>選択肢1</th><th>選択肢2</th></tr>
@@ -378,7 +378,7 @@
           メタボ状態の特訓終了時🩷-5<br>
           <br>
           <div id="eventCharacterList">
-            【キャラクターイベント】<br>
+            <h2 class="section-title">キャラクターイベント</h2>
             <table class="event-table">
               <thead>
                 <tr><th>イベント</th><th>選択肢1</th><th>選択肢2</th></tr>
@@ -444,7 +444,7 @@
             *トレーニング後のイベントで低確率で発生。成功確率1/2程度。<br>
           </div>
           <br>
-          【絆チャレンジ】<br>
+          <h2 class="section-title">絆チャレンジ</h2>
           ジョン → こっち向いてホイ or トス&アタック<br>
           <table class="event-table">
             <thead>
@@ -473,7 +473,7 @@
           </table>
           *25本中13本以上打ち返せば成功<br>
           <br>
-          【スキン限定イベント】<br>
+          <h2 class="section-title">スキン限定イベント</h2>
           <table class="event-table">
             <thead>
               <tr><th>イベント</th><th>選択肢1</th><th>選択肢2</th></tr>
@@ -495,7 +495,7 @@
           <div class="tabs__third-panel" id="tab-panel-training-info" role="tabpanel" aria-labelledby="tab-btn-training-info" data-tab-panel="training-info" hidden>
             <button type="button" class="summary-btn" data-summary="training">💡攻略のまとめ</button><br>
             <br>
-            【トレーニング】<br>
+            <h2 class="section-title">トレーニング</h2>
             各トレーナーの基礎ボーナス値に、育成モンスターのレアリティボーナスと加護Lv.ボーナスが+される<br>
             ※レアリティボーナスは育成前のモンスター詳細画面で確認できます(例: ↑+1/↑↑+2)<br>
             ※加護Lv.ボーナスはLv.9で+1、Lv.10〜17で+2、Lv.MAXで+3<br>
@@ -504,12 +504,12 @@
             🟡ゴールデントレーナーは基礎ボーナス値×2<br>
             集中強化合宿期間は各トレーナーの基礎ボーナス値×2<br>
             <br>
-            【あそぶ】<br>
+            <h2 class="section-title">あそぶ</h2>
             通常期間(1~2周目)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔥+10~30♥️+3~7<br>
             集中強化合宿期間(3周目) 🔥+10~30♥️+6~14<br>
           </div>
           <div class="tabs__third-panel" id="tab-panel-training-trainer" role="tabpanel" aria-labelledby="tab-btn-training-trainer" data-tab-panel="training-trainer">
-            【トレーナーのボーナス値一覧】<br>
+            <h2 class="section-title">トレーナーのボーナス値一覧</h2>
             ※レアリティボーナスは含みません<br>
             <div id="trainerBonusTable"></div>
           </div>
@@ -530,8 +530,8 @@
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-exam" role="tabpanel" aria-labelledby="tab-btn-exam" data-tab-panel="exam" hidden>
           <button type="button" class="summary-btn" data-summary="exam">💡攻略のまとめ</button><br>
           <br>
+          <h2 class="section-title">試験報酬ボーナス計算</h2>
           <div class="exam-calc">
-            <h2 class="exam-calc__title">試験報酬ボーナス計算</h2>
             <div class="exam-calc__field">
               <label for="examType">試験の種類</label>
               <select id="examType">
@@ -556,7 +556,7 @@
           ※👼加護Lv.1強化につき試験報酬時に強化したステータスのボーナス+1(MAX+17)<br>
           ※😈悪魔像のごほうびLv.(MAXLv.30)に応じた数値がモンスターごとに特定のステータスの中からランダムな1つに加算<br>
           <br>
-          【試験報酬】<br>
+          <h2 class="section-title">試験報酬</h2>
           一次試験 (vsハカイオー)<br>
           😈ごほうびLv.×1の値がランダムに加算<br>
           +5/+5/+5/+5 (Max +22/+22/+22/+22)<br>
@@ -577,14 +577,14 @@
           ※HP/攻撃/守備/素早さ<br>
           ※上記は全加護Lv.1 (全加護Lv.MAX)の場合<br>
           <br>
-          【😈悪魔像】<br>
+          <h2 class="section-title">😈悪魔像</h2>
           ごほうびLv.1強化する度に敵の戦闘力がランダムで1〜50増加。<br>
           一次試験はステータスやスキルが強化しにくいためリスクは取るメリットは少ない。<br>
           <br>
-          【👼天使像】<br>
+          <h2 class="section-title">👼天使像</h2>
           スキルと攻撃力が全くない場合のみ検討。それ以外で利用するメリットはあまりありません。<br>
           <br>
-          【⌛️制限ターン】<br>
+          <h2 class="section-title">⌛️制限ターン</h2>
           各試験40ターンの制限があります。<br>
           残り9ターンから左上に表示されます。<br>
           ターン数は各キャラが行動するたびに減ります。(状態異常による行動不能ターンも含みます)<br>
@@ -593,18 +593,15 @@
         </div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-skill" role="tabpanel" aria-labelledby="tab-btn-skill" data-tab-panel="skill" data-skill-groups-id="skillGroups" hidden></div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-blessing" role="tabpanel" aria-labelledby="tab-btn-blessing" data-tab-panel="blessing" hidden>
-          <button type="button" class="summary-btn" data-summary="blessing">💡攻略のまとめ</button><br>
+          <button type="button" class="summary-btn" data-summary="blessing">💡加護とは？</button><br>
           <br>
-          💡加護Lv.はトレーニングと試験報酬に追加ボーナス<br>
-          ⚠️毎シーズンリセットされます<br>
-          <br>
+          <h2 class="section-title">加護Lv.Up必要量計算</h2>
           <div class="exam-calc">
-            <h2 class="exam-calc__title">加護Lv.UP必要量計算</h2>
             <div class="bless-calc__grid" id="blessCalcGrid"></div>
             <div class="bless-calc__total" id="blessCalcTotal"></div>
           </div>
           <br>
-          【加護Lv.Upに必要な条件】<br>
+          <h2 class="section-title">加護Lv.Upに必要な条件</h2>
           <div id="blessCostTable"></div>
         </div>
       </div>
@@ -617,12 +614,12 @@
           <button type="button" class="tabs__btn" role="tab" id="tab-btn-rank" aria-controls="tab-panel-rank" aria-selected="false" data-subtab="rank">ステータスランク</button>
         </div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-monster" role="tabpanel" aria-labelledby="tab-btn-monster" data-tab-panel="monster">
-          【各モンスターの詳細】<br>
+          <h2 class="section-title">各モンスターの詳細</h2>
           <div class="monster-card-grid" id="monsterDetailList"></div>
         </div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-monster-skill" role="tabpanel" aria-labelledby="tab-btn-monster-skill" data-tab-panel="monster-skill" data-skill-groups-id="monsterSkillGroups" hidden></div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-monster-status" role="tabpanel" aria-labelledby="tab-btn-monster-status" data-tab-panel="monster-status" hidden>
-          【モンスターの初期ステータス一覧】<br>
+          <h2 class="section-title">モンスターの初期ステータス一覧</h2>
           <div id="monsterStatusTable"></div>
         </div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-rank" role="tabpanel" aria-labelledby="tab-btn-rank" data-tab-panel="rank" hidden>
@@ -648,15 +645,18 @@
           ・討伐時にリーダーが生還していると報酬UP<br>
           ・討伐時に確率で妖精さんから家具GET(通常ボス未確認)<br>
           <br>
-          <h2 class="reward-title">各ボスの討伐結果と報酬</h2>
+          <h2 class="section-title">各ボスの討伐結果と報酬</h2>
           <p class="reward-note">※未確認の情報は掲載していません</p>
           <div id="bossRewardTables"></div>
           <br>
-          【ボス討伐で活躍するスキル】<br>
-          <a href="skill.html?name=ドクルト">ドクルト</a>、<a href="skill.html?name=シオルト">シオルト</a>、<a href="skill.html?name=ブレルト">ブレルト</a>、<a href="skill.html?name=ラッキーハーフ">ラッキーハーフ</a><br>
+          <h2 class="section-title">ボス討伐で活躍するスキル</h2>
+          ・<a href="skill.html?name=ドクルト">ドクルト</a><br>
+          ・<a href="skill.html?name=シオルト">シオルト</a><br>
+          ・<a href="skill.html?name=ブレルト">ブレルト</a><br>
+          ・<a href="skill.html?name=ラッキーハーフ">ラッキーハーフ</a><br>
           ステータスが足りなくてもこれらのスキルが上手く噛み合えば攻略可能。<br>
           <br>
-          【⌛️制限ターン】<br>
+          <h2 class="section-title">⌛️制限ターン</h2>
           各ボス40ターンの制限があります。<br>
           残り9ターンから左上に表示されます。<br>
           ターン数は各キャラが行動するたびに減ります。(状態異常による行動不能ターンも含みます)<br>
@@ -665,7 +665,7 @@
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-boss-status" role="tabpanel" aria-labelledby="tab-btn-boss-status" data-tab-panel="boss-status" hidden>
           ⚔️<a href="https://dmg-calc.cieln.com/" target="_blank" rel="noopener noreferrer">ダメージ計算ツールはこちら</a><br>
           <br>
-          【ボスステータス詳細】<br>
+          <h2 class="section-title">ボスステータス詳細</h2>
           ※狙いは全て弱者狙いです<br>
           <div id="bossStatTables"></div>
         </div>
@@ -743,11 +743,11 @@
         <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-skill-tab="passive">パッシブスキル</button>
       </div>
       <div class="tabs__third-panel" role="tabpanel" data-skill-panel="battle">
-        【各バトルスキルの詳細】<br>
+        <h2 class="section-title">各バトルスキルの詳細</h2>
         <div class="skill-groups"></div>
       </div>
       <div class="tabs__third-panel" role="tabpanel" data-skill-panel="passive" hidden>
-        【パッシブスキル】<br>
+        <h2 class="section-title">パッシブスキル</h2>
         ・各ステータスの心得の♥️消費数<br>
         ▶︎Lv.1 ♥️-5 / Lv.2 ♥️-10 / Lv.3 ♥️-20<br>
         ・各ステータスの心得の上昇数値*<br>
@@ -760,7 +760,7 @@
     <template id="summary-event">
       ・基本的に♥️を獲得できる選択肢を選んだほうが育成の選択肢が広がるのでおすすめです<br>
       <br>
-      【各絵文字の意味】<br>
+      <h3 class="section-title">各絵文字の意味</h3>
       ♥️ハート🍪メタボ<br>
       *️⃣全ステータス<br><br>
       <span data-event-legend="stats">🩷HP🗡️攻撃🛡守備💨素早さ</span><br>
@@ -788,19 +788,29 @@
       ・安定した育成には加護Lv.が必要
     </template>
 
-    <template id="summary-blessing">
-      ・Lv.1強化するごとに試験報酬の対応するステータスが+1される<br>
-      ・Lv.8とLv.9ではトレーニング効果に差があるため可能ならLv.9に強化する<br>
-      ・Lv.9とLv.10ではトレーニング効果に差があるため可能ならLv.10に強化する<br>
-      ・Lv.17とLv.MAXではトレーニング効果に差があるため可能ならLv.MAXに強化する
+    <template id="summary-blessing" data-title="💡加護とは？">
+      <p class="about-lead">加護Lv.を上げると<strong>トレーニング効果</strong>と<strong>試験勝利時の報酬</strong>がプラスされます。<br>具体的には以下のような関係になっています。</p>
+
+      <h3 class="section-title">加護Lv.とトレーニング効果の関係</h3>
+      <ul class="about-steps">
+        <li class="about-steps__row about-steps__row--0"><span class="about-steps__lv">Lv.1~8</span><span class="about-steps__arrow">▶︎</span><span>対応するステータス<b>+0</b></span></li>
+        <li class="about-steps__row about-steps__row--1"><span class="about-steps__lv">Lv.9</span><span class="about-steps__arrow">▶︎</span><span>対応するステータス<b>+1</b></span></li>
+        <li class="about-steps__row about-steps__row--2"><span class="about-steps__lv">Lv.10~17</span><span class="about-steps__arrow">▶︎</span><span>対応するステータス<b>+2</b></span></li>
+        <li class="about-steps__row about-steps__row--3"><span class="about-steps__lv">Lv.MAX</span><span class="about-steps__arrow">▶︎</span><span>対応するステータス<b>+3</b></span></li>
+      </ul>
+
+      <h3 class="section-title">加護Lv.と試験勝利時の報酬の関係</h3>
+      <p class="about-exam">Lvが1上がる毎に<br>試験勝利時に対応するステータス<b>+1</b></p>
+
+      <p class="about-warning">⚠️加護Lv.はシーズンが変わると<br>全て<strong>Lv.1にリセット</strong>されます</p>
     </template>
 
-    <script src="skillData.js?v=1.6.8"></script>
-    <script src="trainerData.js?v=1.6.8"></script>
-    <script src="monsterData.js?v=1.6.8"></script>
-    <script src="monsterCard.js?v=1.6.8"></script>
-    <script src="bossData.js?v=1.6.8"></script>
-    <script src="script.js?v=1.6.8"></script>
+    <script src="skillData.js?v=1.6.9"></script>
+    <script src="trainerData.js?v=1.6.9"></script>
+    <script src="monsterData.js?v=1.6.9"></script>
+    <script src="monsterCard.js?v=1.6.9"></script>
+    <script src="bossData.js?v=1.6.9"></script>
+    <script src="script.js?v=1.6.9"></script>
 
   </body>
 </html>

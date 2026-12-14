@@ -291,6 +291,41 @@ function renderSkillGroups(groupsEl) {
 
 document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
 
+// 各タブの項目一覧(目次)。パネル内の見出し(.section-title)から組み立てる
+// 見出しが1つ以下のパネルには付けない
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('.tabs__panel--sub, .tabs__third-panel').forEach((panel) => {
+    // 3階層目のタブがあるサブタブは、3階層目のパネルごとに付ける
+    if (panel.querySelector('.tabs__third-panel')) return;
+    const headings = panel.querySelectorAll('.section-title');
+    if (headings.length < 2) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'toc';
+    nav.setAttribute('aria-label', '項目一覧');
+    headings.forEach((heading) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toc__link';
+      btn.textContent = heading.textContent;
+      btn.addEventListener('click', () => {
+        heading.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      });
+      nav.appendChild(btn);
+    });
+
+    // まとめのボタンがあるパネルでは、ボタン(と直後の改行)の下に置く
+    const summaryBtn = panel.querySelector('.summary-btn');
+    if (summaryBtn) {
+      summaryBtn.nextElementSibling.after(nav);
+    } else {
+      panel.prepend(nav);
+    }
+  });
+})();
+
 // ボス討伐の報酬表(データはbossData.js)
 // 戻り先へのスクロール位置がずれないよう、ディープリンクの処理より前に描画する
 (function () {
@@ -548,7 +583,7 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
 
     const needle = foldKana(query);
     const walker = document.createTreeWalker(searchScope, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentNode.closest('.heart-filter, .summary-btn') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.parentNode.closest('.heart-filter, .summary-btn, .toc') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const textNodes = [];
     let node;
@@ -938,6 +973,8 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
 (function () {
   const summaryDialog = document.getElementById('summaryDialog');
   const summaryBody = document.getElementById('summaryDialogBody');
+  const summaryTitle = document.getElementById('summaryDialogTitle');
+  const defaultTitle = summaryTitle ? summaryTitle.textContent : '';
 
   document.querySelectorAll('dialog.modal').forEach((dialog) => {
     dialog.addEventListener('click', (e) => {
@@ -952,6 +989,8 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
     if (!btn) return;
     const template = document.getElementById(`summary-${btn.dataset.summary}`);
     if (!template) return;
+    // templateにdata-titleがあれば、モーダルの見出しを差し替える
+    if (summaryTitle) summaryTitle.textContent = template.dataset.title || defaultTitle;
     summaryBody.replaceChildren(template.content.cloneNode(true));
     renderEventLegend(summaryBody);
     summaryDialog.showModal();

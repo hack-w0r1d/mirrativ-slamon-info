@@ -438,12 +438,6 @@ nav.footer__links {
   gap: 10px;
 }
 
-.exam-calc__title {
-  margin: 0;
-  font-size: 16px;
-  color: orange;
-}
-
 .exam-calc__field {
   display: flex;
   align-items: center;
@@ -1425,13 +1419,145 @@ th[aria-sort="ascending"] .boss-sort-btn::after {
   }
 }
 
-/* ボス討伐の報酬表。種類ごとのカードで、見出しと枠の色を変える */
-.reward-title {
+/* 各タブの項目の見出し。目次から移動したときに固定バーに隠れないよう、上に余白を持たせる */
+.section-title {
   margin: 0 0 4px;
   color: orange;
   font-size: 16px;
+  white-space: normal;
+  scroll-margin-top: calc(var(--sticky-settings-h, 0px) + var(--sticky-main-h, 0px) + var(--sticky-sub-h, 0px) + var(--sticky-third-h, 0px) + 10px);
 }
 
+/* 項目一覧(目次) */
+.toc {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0 0;
+  padding: 2px 0;
+  background: #141414;
+  border: 1px solid #333;
+  border-left: 3px solid orange;
+  border-radius: 6px;
+  white-space: normal;
+}
+
+.toc:first-child {
+  margin: 0 0 14px;
+}
+
+.toc__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: none;
+  border: none;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.toc__link + .toc__link {
+  border-top: 1px dashed #333;
+}
+
+.toc__link::before {
+  content: '▼';
+  color: orange;
+  font-size: 9px;
+}
+
+/* 加護とは？(モーダル) */
+.about-lead {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.about-lead strong {
+  color: #ffd54a;
+}
+
+.about-steps {
+  list-style: none;
+  margin: 8px 0 14px;
+  padding: 0;
+}
+
+/* 上昇値が大きいほど色を明るくする */
+.about-steps__row {
+  --accent: #999;
+  display: grid;
+  grid-template-columns: 4.8em 1.4em 1fr;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: #1c1c1c;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.about-steps__row--1 {
+  --accent: #e08a3c;
+}
+
+.about-steps__row--2 {
+  --accent: #ffb020;
+}
+
+.about-steps__row--3 {
+  --accent: #ffd54a;
+  background: linear-gradient(90deg, #3a2a00, #6b5210);
+  box-shadow: 0 0 8px rgba(255, 213, 74, 0.35);
+}
+
+.about-steps__lv {
+  font-weight: bold;
+}
+
+.about-steps__arrow {
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.about-steps b,
+.about-exam b {
+  margin-left: 6px;
+  color: var(--accent, #ffd54a);
+  font-size: 20px;
+}
+
+.about-exam {
+  margin: 8px 0 14px;
+  padding: 10px;
+  background: #1c1c1c;
+  border: 1px solid #ffd54a;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.about-warning {
+  margin: 0;
+  padding: 10px;
+  background: rgba(255, 107, 107, 0.14);
+  border: 1px solid #ff6b6b;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.about-warning strong {
+  color: #ff6b6b;
+}
+
+/* ボス討伐の報酬表。種類ごとのカードで、見出しと枠の色を変える */
 .reward-note {
   margin: 0 0 10px;
   color: #ccc;
