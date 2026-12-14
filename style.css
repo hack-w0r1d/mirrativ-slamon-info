@@ -50,16 +50,16 @@ nav.footer__links {
   box-sizing: border-box;
 }
 
-/* お知らせのループテロップ。固定表示はせず、スクロールで上に隠れる */
+/* お知らせのループテロップ。固定表示はせず、スクロールで上に隠れる。両端はふわっと消える */
 .ticker {
   overflow: hidden;
-  padding: 6px 0;
-  background: #141414;
-  border: 1px solid #333;
-  border-radius: 8px;
-  color: orange;
-  font-size: 13px;
+  padding: 3px 0;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: bold;
   white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
 
 /* 文章は右端の外から始まり、左端の外まで流れたら最初に戻る。速さは animation の秒数で調整 */
@@ -67,6 +67,29 @@ nav.footer__links {
   display: inline-block;
   padding-left: 100%;
   animation: ticker-scroll 20s linear infinite;
+}
+
+/* 見出しは白、続く項目は3色を順番に繰り返すので、項目の増減はHTMLの<span>だけでよい */
+.ticker__track span {
+  color: #ffb020;
+  text-shadow: 0 0 8px currentColor;
+}
+
+.ticker__track span:nth-child(3n) {
+  color: #ff8fd0;
+}
+
+.ticker__track span:nth-child(3n + 1) {
+  color: #6fd0ff;
+}
+
+.ticker__track span.ticker__title {
+  color: yellow;
+  text-shadow: 0 0 8px currentColor;
+}
+
+.ticker__track span + span {
+  margin-left: 20px;
 }
 
 @keyframes ticker-scroll {
@@ -77,8 +100,13 @@ nav.footer__links {
 
 /* 動きを減らす設定のときは流さず、そのまま表示する */
 @media (prefers-reduced-motion: reduce) {
+  .ticker {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   .ticker__track {
-    padding: 0 12px;
+    padding: 0;
     white-space: normal;
     animation: none;
   }
@@ -742,6 +770,23 @@ nav.footer__links {
   flex: 1;
   flex-direction: column;
   gap: 4px;
+}
+
+/* 加護Lv.は2×2で並べる */
+.player-settings__blessings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.player-settings__blessings span {
+  padding: 2px 0;
+  background: #1f1f1f;
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 /* バー全体ではなく「⚙️設定」の文字だけを押せるようにする(誤タップ防止) */
@@ -1975,6 +2020,335 @@ th[aria-sort="ascending"] .boss-sort-btn::after {
 
 @media (prefers-reduced-motion: reduce) {
   .bless-table tbody .bless-row--max td {
+    animation: none;
+  }
+}
+
+/* 攻略ヒント(モーダル) */
+.hint-text {
+  margin: 6px 0 8px;
+  font-size: 13px;
+}
+
+.hint-text strong,
+.hint-reset strong,
+.hint-bonus strong {
+  color: #ffd54a;
+}
+
+/* 受注料: 右へ行くほど赤く。左から順に光が移っていく */
+.hint-fee {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.hint-fee li {
+  --fee-color: #7cd66a;
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 2px;
+  border: 1px solid var(--fee-color);
+  border-radius: 8px;
+  color: var(--fee-color);
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.2;
+  animation: hint-fee-flash 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+
+.hint-fee li:nth-child(2) {
+  --fee-color: #ffe95c;
+}
+
+.hint-fee li:nth-child(3) {
+  --fee-color: #ffc13d;
+}
+
+.hint-fee li:nth-child(4) {
+  --fee-color: #ff9f2e;
+}
+
+.hint-fee li:nth-child(5) {
+  --fee-color: #ff6b6b;
+}
+
+/* 間隔14pxの中央に幅6pxの三角を置く(1pxは枠線の分) */
+.hint-fee li + li::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 4px);
+  right: calc(100% + 5px);
+  width: 6px;
+  height: 8px;
+  background: #888;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.hint-fee small {
+  font-size: 9px;
+}
+
+@keyframes hint-fee-flash {
+  0%,
+  30%,
+  100% {
+    box-shadow: none;
+  }
+  12% {
+    box-shadow: 0 0 9px var(--fee-color);
+  }
+}
+
+.hint-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 6px;
+  border: 1px dashed #6fd0ff;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* レアリティ: 右へ行くほど高い階段。色は報酬表のカードと共通 */
+.hint-ranks {
+  --rank-border: #8a8a8a;
+  --rank-bg: linear-gradient(90deg, #5c5c5c, #262626);
+  --rank-glow: rgba(255, 255, 255, 0.12);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.hint-ranks li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background: var(--rank-bg);
+  border: 1px solid var(--rank-border);
+  border-radius: 8px;
+  box-shadow: 0 0 8px var(--rank-glow);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hint-ranks li:nth-child(2) {
+  height: 46px;
+}
+
+.hint-ranks li:nth-child(3) {
+  height: 56px;
+}
+
+.hint-ranks li:nth-child(4) {
+  height: 68px;
+  background-size: 200% 100%;
+  animation: hint-king-shine 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hint-king-shine {
+  to {
+    background-position: 100% 0;
+    box-shadow: 0 0 16px rgba(255, 190, 60, 0.85);
+  }
+}
+
+.hint-gauge {
+  margin: 6px 0 8px;
+  padding: 1px 8px;
+  background: linear-gradient(90deg, #333, #9b1c31);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.hint-ranks + .hint-gauge + .hint-text {
+  margin-bottom: 18px;
+}
+
+.hint-bonus {
+  --accent: #ff9f2e;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: #1c1c1c;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.hint-bonus--fairy {
+  --accent: #ff8fd0;
+}
+
+.hint-bonus p {
+  margin: 0;
+}
+
+.hint-bonus__icon {
+  flex: none;
+  font-size: 24px;
+  filter: drop-shadow(0 0 6px var(--accent));
+  animation: hint-float 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes hint-float {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* 緊急討伐依頼: GOLDEN HUNT(金)から緊急依頼(赤の点滅)への流れ */
+.urgent {
+  margin-top: 8px;
+  padding: 12px;
+  background: #121212;
+  border: 1px solid #ff4d4d;
+  border-radius: 10px;
+  white-space: normal;
+}
+
+.urgent__flow,
+.urgent__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.urgent__step {
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.urgent__step--hunt {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px 20px;
+  background: linear-gradient(110deg, #b8860b 30%, #fff3b0 50%, #b8860b 70%);
+  background-size: 250% 100%;
+  color: #3a2a00;
+  font-weight: bold;
+  letter-spacing: 1px;
+  animation: bless-max-shine 3s linear infinite;
+}
+
+.urgent__arrow {
+  margin: 4px 0;
+  color: #ff9f2e;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* 上下の縞は警告テープ風 */
+.urgent__step--alert {
+  --tape: repeating-linear-gradient(135deg, #ffd54a 0 8px, #1a1a1a 8px 16px);
+  padding: 14px 8px;
+  background:
+    var(--tape) top / 100% 5px no-repeat,
+    var(--tape) bottom / 100% 5px no-repeat,
+    #4a0d0d;
+  animation: urgent-alert 1.4s ease-in-out infinite alternate;
+}
+
+.urgent__title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.urgent__step b,
+.urgent__points b {
+  color: #ffd54a;
+}
+
+@keyframes urgent-alert {
+  from {
+    box-shadow: 0 0 2px rgba(255, 77, 77, 0.3);
+  }
+  to {
+    box-shadow: 0 0 14px rgba(255, 77, 77, 0.95);
+  }
+}
+
+.urgent__image {
+  display: block;
+  max-width: 120px;
+  max-height: 120px;
+  margin: 12px auto 0;
+}
+
+.urgent__points {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.urgent__points li {
+  display: grid;
+  grid-template-columns: 4.6em 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px dashed #444;
+  text-align: left;
+}
+
+.urgent__label {
+  padding: 1px 0;
+  background: #2d2d2d;
+  border-radius: 999px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.urgent__points .urgent__free {
+  color: #7cfc00;
+  font-size: 18px;
+}
+
+.urgent__important {
+  margin: 6px 0 0;
+  padding: 10px;
+  background: rgba(255, 165, 0, 0.14);
+  border: 2px solid orange;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.urgent__important strong {
+  color: #ffd54a;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-fee li,
+  .hint-ranks li:nth-child(4),
+  .hint-bonus__icon,
+  .urgent__step--hunt,
+  .urgent__step--alert {
     animation: none;
   }
 }

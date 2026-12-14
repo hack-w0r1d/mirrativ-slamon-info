@@ -966,8 +966,8 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
       monsterImage.replaceChildren(...(current ? [createMonsterImage(current)] : []));
     }
     if (monsterLabel) monsterLabel.textContent = PlayerSettings.monster;
-    if (blessingLabel) blessingLabel.textContent = PlayerSettings.blessingText();
-  });
+    if (blessingLabel) blessingLabel.replaceChildren(...PlayerSettings.blessingText().split(' ').map(
+      (text) => Object.assign(document.createElement('span'), { textContent: text })));  });
 
   const dialog = document.getElementById('settingsDialog');
   if (!dialog) return;

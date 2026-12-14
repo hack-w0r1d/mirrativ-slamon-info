@@ -17,7 +17,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=1.7.0">
+    <link rel="stylesheet" href="style.css?v=1.7.1">
     <title>スラモン攻略メモ｜Mirrativ スラモンの育成・イベント・ボス討伐情報</title>
     <meta name="description" content="Mirrativのライブゲーム「スラモン」の攻略メモ。選択イベントの選択肢と報酬、トレーニング、アイテム、試験、スキル、加護、モンスター、ボス討伐のステータスをまとめています。">
     <link rel="canonical" href="https://slamon-info.cieln.com/">
@@ -38,8 +38,13 @@
   <body>
     <div class="memo">
       <h1>スラモン攻略メモ</h1>
-      <div class="ticker" role="region" aria-label="お知らせ">
-        <div class="ticker__track">【新着アップデート情報】12/15〜家具40種追加🏠 新機能「写真モード」📸 次回のセンバツバトルは「ベルチャカップ」12/21〜12/27 🏆</div>
+      <div class="ticker" role="region" aria-label="新着アップデート情報">
+        <div class="ticker__track">
+          <span class="ticker__title">【12/15新着アップデート情報】</span>
+          <span>✦ 家具40種追加</span>
+          <span>✦ 新機能「写真モード」</span>
+          <span>✦ 12/21(月)〜「ベルチャカップ」開催</span>
+        </div>
       </div>
 
       <div class="sticky-settings" id="stickySettings">
@@ -47,7 +52,7 @@
           <span class="player-settings__image" id="settingsMonsterImage"></span>
           <span class="player-settings__body">
             <span class="player-settings__row">現在の育成モンスター: <span id="settingsMonsterLabel"></span></span>
-            <span class="player-settings__row">加護: <span id="settingsBlessingLabel"></span></span>
+            <span class="player-settings__blessings" id="settingsBlessingLabel" role="group" aria-label="加護Lv."></span>
           </span>
           <button type="button" class="player-settings__edit" aria-haspopup="dialog" data-open-settings>⚙️設定</button>
         </div>
@@ -515,7 +520,7 @@
           </div>
           <div class="tabs__third-panel" id="tab-panel-training-trainer" role="tabpanel" aria-labelledby="tab-btn-training-trainer" data-tab-panel="training-trainer">
             <h2 class="section-title">トレーナーのボーナス値一覧</h2>
-            ※レアリティボーナスは含みません<br>
+            <p class="reward-note">※レアリティボーナスは含みません</p>
             <div id="trainerBonusTable"></div>
           </div>
         </div>
@@ -644,11 +649,7 @@
           <button type="button" class="tabs__btn" role="tab" id="tab-btn-boss-status" aria-controls="tab-panel-boss-status" aria-selected="false" data-subtab="boss-status">ステータス</button>
         </div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-boss-info" role="tabpanel" aria-labelledby="tab-btn-boss-info" data-tab-panel="boss-info">
-          ・受注料は受注する度に、<br>
-          無料→100G→200G→...→1,000G(MAX)<br>
-          ※0時リセット<br>
-          ・討伐時にリーダーが生還していると報酬UP<br>
-          ・討伐時に確率で妖精さんから家具GET(通常ボス未確認)<br>
+          <button type="button" class="summary-btn" data-summary="boss">💡攻略ヒント</button><br>
           <br>
           <h2 class="section-title">各ボスの討伐結果と報酬</h2>
           <p class="reward-note">※未確認の情報は掲載していません</p>
@@ -661,6 +662,23 @@
           ・<a href="skill.html?name=ラッキーハーフ">ラッキーハーフ</a><br>
           ステータスが足りなくてもこれらのスキルが上手く噛み合えば攻略可能。<br>
           <br>
+          <h2 class="section-title">緊急討伐依頼</h2>
+          <div class="urgent">
+            <ol class="urgent__flow">
+              <li class="urgent__step urgent__step--hunt">GOLDEN HUNT</li>
+              <li class="urgent__arrow">▼ 後に稀に発生</li>
+              <li class="urgent__step urgent__step--alert">
+                <span class="urgent__title">🚨緊急討伐依頼🚨</span>
+                <span><b>キング</b>の中からランダムなボス1体が選ばれます</span>
+              </li>
+            </ol>
+            <img class="urgent__image" src="images/urgent-hunt.png" alt="緊急討伐依頼が発生したときのゲーム画面" loading="lazy" onerror="this.remove()">            <ul class="urgent__points">
+              <li><span class="urgent__label">受注料</span><b class="urgent__free">無料</b></li>
+              <li><span class="urgent__label">編成</span><span>GOLDEN HUNT時の討伐隊と<b>同じ編成</b>で出撃</span></li>
+            </ul>
+            <p class="urgent__important">⚠️GOLDEN HUNT時に<br><strong>キング討伐用の編成</strong><br>にしておくことが重要です</p>
+          </div>
+          <br>
           <h2 class="section-title">⌛️制限ターン</h2>
           各ボス40ターンの制限があります。<br>
           残り9ターンから左上に表示されます。<br>
@@ -671,7 +689,7 @@
           ⚔️<a href="https://dmg-calc.cieln.com/" target="_blank" rel="noopener noreferrer">ダメージ計算ツールはこちら</a><br>
           <br>
           <h2 class="section-title">ボスステータス詳細</h2>
-          ※狙いは全て弱者狙いです<br>
+          <p class="reward-note">※狙いは全て弱者狙いです</p>
           <div id="bossStatTables"></div>
         </div>
       </div>
@@ -801,6 +819,41 @@
       ・安定した育成には加護Lv.が必要
     </template>
 
+    <template id="summary-boss" data-title="💡攻略ヒント">
+      <h3 class="section-title">💰受注料</h3>
+      <p class="hint-text">ボス討伐に参加するためには<strong>受注料</strong>が必要です。<br>受注料は受注する度に、</p>
+      <ol class="hint-fee">
+        <li style="--i: 0">無料</li>
+        <li style="--i: 1">100G</li>
+        <li style="--i: 2">200G</li>
+        <li style="--i: 3">...</li>
+        <li style="--i: 4">1000G<small>(最大)</small></li>
+      </ol>
+      <p class="hint-reset"><span class="hint-reset__icon" aria-hidden="true">🔄</span>毎日<strong>0時</strong>にリセットされます</p>
+
+      <h3 class="section-title">⚔️レアリティ</h3>
+      <p class="hint-text">ボスには以下の4種類のレアリティが存在します。</p>
+      <ol class="hint-ranks">
+        <li>ボス</li>
+        <li class="reward-card--mega">メガ</li>
+        <li class="reward-card--giga">ギガ</li>
+        <li class="reward-card--king">キング</li>
+      </ol>
+      <div class="hint-gauge" aria-hidden="true">敵の強さ・報酬 UP ▶︎</div>
+      <p class="hint-text">レアリティが高いほど敵も強くなり、その分報酬も豪華になります。</p>
+
+      <h3 class="section-title">🎁討伐時のボーナス</h3>
+      <div class="hint-bonus hint-bonus--leader">
+        <span class="hint-bonus__icon" aria-hidden="true">⬆️</span>
+        <p>討伐時にリーダーとして設定しているモンスターが<strong>生還</strong>していると、<strong>報酬がアップ</strong>します。</p>
+      </div>
+      <div class="hint-bonus hint-bonus--fairy">
+        <span class="hint-bonus__icon" aria-hidden="true">🧚</span>
+        <p>また、討伐時に稀に妖精さんから<strong>家具</strong>を入手できます。</p>
+      </div>
+      <p class="reward-note">※通常ボスでは未確認です</p>
+    </template>
+
     <template id="summary-blessing" data-title="💡加護とは？">
       <p class="about-lead">加護Lv.を上げると<strong>トレーニング効果</strong>と<strong>試験勝利時の報酬</strong>がプラスされます。<br>具体的には以下のような関係になっています。</p>
 
@@ -818,12 +871,12 @@
       <p class="about-warning">⚠️加護Lv.はシーズンが変わると<br>全て<strong>Lv.1にリセット</strong>されます</p>
     </template>
 
-    <script src="skillData.js?v=1.7.0"></script>
-    <script src="trainerData.js?v=1.7.0"></script>
-    <script src="monsterData.js?v=1.7.0"></script>
-    <script src="monsterCard.js?v=1.7.0"></script>
-    <script src="bossData.js?v=1.7.0"></script>
-    <script src="script.js?v=1.7.0"></script>
+    <script src="skillData.js?v=1.7.1"></script>
+    <script src="trainerData.js?v=1.7.1"></script>
+    <script src="monsterData.js?v=1.7.1"></script>
+    <script src="monsterCard.js?v=1.7.1"></script>
+    <script src="bossData.js?v=1.7.1"></script>
+    <script src="script.js?v=1.7.1"></script>
 
   </body>
 </html>
