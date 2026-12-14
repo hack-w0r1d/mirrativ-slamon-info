@@ -17,7 +17,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=1.7.1">
+    <link rel="stylesheet" href="style.css?v=1.7.2">
     <title>スラモン攻略メモ｜Mirrativ スラモンの育成・イベント・ボス討伐情報</title>
     <meta name="description" content="Mirrativのライブゲーム「スラモン」の攻略メモ。選択イベントの選択肢と報酬、トレーニング、アイテム、試験、スキル、加護、モンスター、ボス討伐のステータスをまとめています。">
     <link rel="canonical" href="https://slamon-info.cieln.com/">
@@ -419,10 +419,10 @@
                   <td class="event-choice"><span class="event-choice__name">お礼を言う</span><span class="event-choice__effect">♥️+4</span></td>
                   <td class="event-choice"><span class="event-choice__name">中身を聞く</span><span class="event-choice__effect">🔀+2</span></td>
                 </tr>
-                <tr>
+                <tr data-season="xmas">
                   <th scope="row">レントサンタ<br>赤と緑</th>
-                  <td class="event-choice"><span class="event-choice__name">赤のプレゼント</span><span class="event-choice__effect">♥️+10</span></td>
-                  <td class="event-choice"><span class="event-choice__name">緑のプレゼント</span><span class="event-choice__effect">🔥+80</span></td>
+                  <td class="event-choice event-choice--red"><span class="event-choice__name">赤のプレゼント</span><span class="event-choice__effect">♥️+10</span></td>
+                  <td class="event-choice event-choice--green"><span class="event-choice__name">緑のプレゼント</span><span class="event-choice__effect">🔥+80</span></td>
                 </tr>
                 <tr>
                   <th scope="row">支配人<br>激励</th>
@@ -672,7 +672,8 @@
                 <span><b>キング</b>の中からランダムなボス1体が選ばれます</span>
               </li>
             </ol>
-            <img class="urgent__image" src="images/urgent-hunt.png" alt="緊急討伐依頼が発生したときのゲーム画面" loading="lazy" onerror="this.remove()">            <ul class="urgent__points">
+            <img class="urgent__image" src="images/urgent-hunt.png" alt="緊急討伐依頼が発生したときのゲーム画面" loading="lazy" onerror="this.remove()">
+            <ul class="urgent__points">
               <li><span class="urgent__label">受注料</span><b class="urgent__free">無料</b></li>
               <li><span class="urgent__label">編成</span><span>GOLDEN HUNT時の討伐隊と<b>同じ編成</b>で出撃</span></li>
             </ul>
@@ -787,13 +788,29 @@
       <ul class="about-legend">
         <li class="about-legend__half"><span class="about-legend__icon">♥️</span>ハート数</li>
         <li class="about-legend__half"><span class="about-legend__icon">🍪</span>メタボ値</li>
-        <li class="about-legend__full"><span class="about-legend__icon">*️⃣</span>全ステータス</li>
-        <li><span class="about-legend__icon">🩷</span>HP</li>
-        <li><span class="about-legend__icon">🗡️</span>攻撃</li>
-        <li><span class="about-legend__icon">🛡️</span>守備</li>
-        <li><span class="about-legend__icon">💨</span>素早さ</li>
-        <li class="about-legend__full about-legend__random"><span class="about-legend__icon">🔀</span>ランダムなステータス1つ*</li>
       </ul>
+      <div class="about-tree">
+        <p class="about-tree__node about-tree__node--all">
+          <span><span class="about-legend__icon">*️⃣</span>全ステータス</span>
+          <small>下の4つすべて</small>
+        </p>
+        <div class="about-tree__link about-tree__link--all" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <ul class="about-legend about-tree__stats">
+          <li style="--i: 0"><span class="about-legend__icon">🩷</span>HP</li>
+          <li style="--i: 2"><span class="about-legend__icon">🗡️</span>攻撃</li>
+          <li style="--i: 1"><span class="about-legend__icon">🛡️</span>守備</li>
+          <li style="--i: 3"><span class="about-legend__icon">💨</span>素早さ</li>
+        </ul>
+        <div class="about-tree__link about-tree__link--random" aria-hidden="true">
+          <span style="--i: 0"></span><span style="--i: 2"></span><span style="--i: 1"></span><span style="--i: 3"></span>
+        </div>
+        <p class="about-tree__node about-tree__node--random">
+          <span><span class="about-legend__icon">🔀</span>ランダムなステータス1つ*</span>
+          <small>上の4つからどれか1つ</small>
+        </p>
+      </div>
       <p class="about-note">*育成モンスターによってどのステータスから選ばれるのかが変わります。絵文字をタップすることで詳細を確認できます。</p>
 
       <p class="about-tip"><span aria-hidden="true">🔍</span>キーワード検索はイベント名・選択肢ともに対応しています。</p>
@@ -871,12 +888,12 @@
       <p class="about-warning">⚠️加護Lv.はシーズンが変わると<br>全て<strong>Lv.1にリセット</strong>されます</p>
     </template>
 
-    <script src="skillData.js?v=1.7.1"></script>
-    <script src="trainerData.js?v=1.7.1"></script>
-    <script src="monsterData.js?v=1.7.1"></script>
-    <script src="monsterCard.js?v=1.7.1"></script>
-    <script src="bossData.js?v=1.7.1"></script>
-    <script src="script.js?v=1.7.1"></script>
+    <script src="skillData.js?v=1.7.2"></script>
+    <script src="trainerData.js?v=1.7.2"></script>
+    <script src="monsterData.js?v=1.7.2"></script>
+    <script src="monsterCard.js?v=1.7.2"></script>
+    <script src="bossData.js?v=1.7.2"></script>
+    <script src="script.js?v=1.7.2"></script>
 
   </body>
 </html>

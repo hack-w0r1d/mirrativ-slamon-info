@@ -1655,16 +1655,6 @@ th[aria-sort="ascending"] .boss-sort-btn::after {
   gap: 8px;
 }
 
-.about-legend .about-legend__full {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  gap: 8px;
-}
-
-.about-legend .about-legend__random {
-  border-color: orange;
-}
-
 .about-legend__icon {
   font-size: 20px;
 }
@@ -2349,6 +2339,283 @@ th[aria-sort="ascending"] .boss-sort-btn::after {
   .hint-bonus__icon,
   .urgent__step--hunt,
   .urgent__step--alert {
+    animation: none;
+  }
+}
+
+/* 絵文字の意味: 全ステータス(上)→4項目←ランダム(下)の関係図 */
+.about-tree {
+  margin: 0 0 6px;
+}
+
+.about-tree__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.about-tree__node > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-tree__node small {
+  color: var(--line);
+  font-size: 11px;
+}
+
+.about-tree__node--all {
+  --line: #ffd54a;
+  background: #2b2408;
+}
+
+.about-tree__node--random {
+  --line: orange;
+  background: #2b1a08;
+}
+
+.about-tree .about-tree__stats {
+  margin: 0;
+}
+
+/* 4本の線。横棒(::before)と中央の縦棒(::after)で上下の箱につなぐ */
+.about-tree__link {
+  --line: #ffd54a;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  height: 26px;
+}
+
+.about-tree__link--random {
+  --line: #666;
+}
+
+.about-tree__link::before,
+.about-tree__link::after {
+  content: '';
+  position: absolute;
+  background: var(--line);
+}
+
+/* 両端の線の中心(1列の幅の半分)から引く。列の間隔6px×3本を除いて計算 */
+.about-tree__link::before {
+  top: 12px;
+  left: calc((100% - 18px) / 8);
+  right: calc((100% - 18px) / 8);
+  height: 2px;
+}
+
+.about-tree__link::after {
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 12px;
+}
+
+.about-tree__link--random::after {
+  top: 14px;
+}
+
+.about-tree__link span {
+  position: relative;
+  width: 2px;
+  height: 14px;
+  margin: 12px auto 0;
+  background: var(--line);
+}
+
+.about-tree__link--random span {
+  margin: 0 auto;
+}
+
+/* 全ステータス: 4本の矢印が同時に下へ向けて光る */
+.about-tree__link--all span::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--line);
+  border-bottom: 0;
+}
+
+.about-tree__link--all span {
+  animation: about-all 1.6s ease-in-out infinite;
+}
+
+@keyframes about-all {
+  50% {
+    filter: drop-shadow(0 0 5px #ffd54a) brightness(1.4);
+  }
+}
+
+/* ランダム: 4項目と下の線が、1つずつバラバラの順(HP→守備→攻撃→素早さ)に光る */
+.about-tree__stats li {
+  animation: about-pick 4.8s step-end infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+
+.about-tree__link--random span {
+  animation: about-pick-line 4.8s step-end infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+
+@keyframes about-pick {
+  0% {
+    background: #4a2d00;
+    border-color: orange;
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
+  }
+  25% {
+    background: #1c1c1c;
+    border-color: #333;
+    box-shadow: none;
+  }
+}
+
+@keyframes about-pick-line {
+  0% {
+    background: orange;
+    box-shadow: 0 0 8px orange;
+  }
+  25% {
+    background: #666;
+    box-shadow: none;
+  }
+}
+
+/* レントサンタ: クリスマス仕様。行の上に電飾、見出しに雪とサンタ、選択肢にプレゼント箱 */
+.event-table tr[data-season="xmas"] {
+  --season-color: #ffd54a;
+}
+
+.event-table tr[data-season="xmas"] th,
+.event-table tr[data-season="xmas"] td {
+  position: relative;
+  padding: 12px 1px 6px; /* 左右を詰めて、幅320pxでも「赤のプレゼント」が1行に入るようにする */
+}
+
+/* 電球は2組を交互に点滅させる(::before=赤と緑、::after=黄と青) */
+.event-table tr[data-season="xmas"] th::before,
+.event-table tr[data-season="xmas"] td::before,
+.event-table tr[data-season="xmas"] th::after,
+.event-table tr[data-season="xmas"] td::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  animation: xmas-twinkle 1.2s ease-in-out infinite alternate;
+}
+
+.event-table tr[data-season="xmas"] th::before,
+.event-table tr[data-season="xmas"] td::before {
+  background:
+    radial-gradient(circle at 4px 3px, #ff4d4d 2.5px, transparent 3px) 0 0 / 32px 7px,
+    radial-gradient(circle at 20px 3px, #4dff88 2.5px, transparent 3px) 0 0 / 32px 7px;
+}
+
+.event-table tr[data-season="xmas"] th::after,
+.event-table tr[data-season="xmas"] td::after {
+  background:
+    radial-gradient(circle at 12px 3px, #ffe95c 2.5px, transparent 3px) 0 0 / 32px 7px,
+    radial-gradient(circle at 28px 3px, #5cc8ff 2.5px, transparent 3px) 0 0 / 32px 7px;
+  animation-delay: -1.2s;
+}
+
+@keyframes xmas-twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+  }
+}
+
+/* 雪の降り方は冬限定の行と共通 */
+.event-table tr[data-season="xmas"] th {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1px, transparent 1.8px) 0 0 / 23px 26px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.4) 1px, transparent 1.6px) 11px 9px / 17px 19px,
+    linear-gradient(160deg, #8b1220, #0d3b20);
+  animation: season-winter-snow 4s linear infinite;
+}
+
+.event-table tbody tr[data-season="xmas"] th {
+  text-shadow: 0 1px 3px #000;
+}
+
+.event-table tr[data-season="xmas"] .event-choice {
+  --gift: #e02b3c;
+  --wrap: #4a0c14;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 14px), var(--wrap);
+}
+
+.event-table tr[data-season="xmas"] .event-choice--green {
+  --gift: #1fa34a;
+  --wrap: #0b3018;
+}
+
+/* プレゼント箱(上から リボンの結び目・ふた・箱) */
+.event-table tr[data-season="xmas"] .event-choice__name::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 27px;
+  margin: 0 auto 2px;
+  background:
+    radial-gradient(ellipse 6px 4px at 9px 5px, transparent 35%, #ffd54a 40% 95%, transparent 100%),
+    radial-gradient(ellipse 6px 4px at 19px 5px, transparent 35%, #ffd54a 40% 95%, transparent 100%),
+    linear-gradient(#ffd54a, #ffd54a) 12px 8px / 4px 19px no-repeat,
+    linear-gradient(var(--gift), var(--gift)) 1px 9px / 26px 6px no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.3), transparent 4px) 3px 15px / 22px 12px no-repeat,
+    linear-gradient(var(--gift), var(--gift)) 3px 15px / 22px 12px no-repeat;
+  transform-origin: bottom center;
+  animation: xmas-gift 2.4s ease-in-out infinite;
+}
+
+.event-table tr[data-season="xmas"] .event-choice--green .event-choice__name::before {
+  animation-delay: 1.2s;
+}
+
+/* 2.4秒に1回、箱がカタカタ揺れる */
+@keyframes xmas-gift {
+  0%,
+  30%,
+  100% {
+    transform: rotate(0);
+  }
+  6%,
+  18% {
+    transform: rotate(-12deg);
+  }
+  12%,
+  24% {
+    transform: rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tree__link span,
+  .about-tree__stats li,
+  .event-table tr[data-season="xmas"] th,
+  .event-table tr[data-season="xmas"] th::before,
+  .event-table tr[data-season="xmas"] th::after,
+  .event-table tr[data-season="xmas"] td::before,
+  .event-table tr[data-season="xmas"] td::after,
+  .event-table tr[data-season="xmas"] .event-choice__name::before {
     animation: none;
   }
 }
