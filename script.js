@@ -1,8 +1,8 @@
 const EVENT_STAT_INFO = [
-  { key: 'hp', text: '🩷HP', emoji: '🩷' },
-  { key: 'atk', text: '🗡️攻撃', emoji: '🗡️' },
-  { key: 'def', text: '🛡守備', emoji: '🛡' },
-  { key: 'spd', text: '💨素早さ', emoji: '💨' },
+  { key: 'hp', emoji: '🩷' },
+  { key: 'atk', emoji: '🗡️' },
+  { key: 'def', emoji: '🛡' },
+  { key: 'spd', emoji: '💨' },
 ];
 
 function getShownEventStats(monsterName) {
@@ -114,25 +114,6 @@ function showDiceTooltip(target) {
   }
   if (shift !== 0) {
     tooltip.style.transform = `translateX(calc(-50% + ${shift}px))`;
-  }
-}
-
-// 攻略のまとめ(選択イベント)の【各絵文字の意味】を、育成モンスターに合わせて更新する
-// テンプレートの複製を表示したあとに呼ぶ(対象の要素がなければ何もしない)
-function renderEventLegend(root) {
-  const statsEl = root.querySelector('[data-event-legend="stats"]');
-  const randomEl = root.querySelector('[data-event-legend="random"]');
-  const unchangedEl = root.querySelector('[data-event-legend="unchanged"]');
-  if (!statsEl || !randomEl) return;
-
-  const shown = getShownEventStats(PlayerSettings.monster);
-  const unchanged = EVENT_STAT_INFO.filter((s) => !shown.includes(s));
-  statsEl.textContent = shown.map((s) => s.text).join('');
-  randomEl.textContent = `🔀上記${shown.length}つのうちランダムに1つ`;
-  if (unchangedEl) {
-    unchangedEl.innerHTML = unchanged.length > 0
-      ? `<br>(${unchanged.map((s) => s.text).join('と')}は変化しません)`
-      : '';
   }
 }
 
@@ -323,6 +304,31 @@ document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
     } else {
       panel.prepend(nav);
     }
+  });
+})();
+
+// 選択イベントの各見出しの右端に、ページの一番上へ戻るボタンを置く
+// 目次は見出しの文字から作るため、目次を組み立てたあとに実行する
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('#tab-panel-event .section-title').forEach((heading) => {
+    // 右端に別のボタンがある見出し(基本イベント一覧)はページ上部にあるため置かない
+    if (heading.closest('.section-header')) return;
+    const row = document.createElement('div');
+    row.className = 'section-header';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'to-top';
+    btn.textContent = '▲TOP';
+    btn.setAttribute('aria-label', 'ページの一番上へ戻る');
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+
+    heading.before(row);
+    row.append(heading, btn);
   });
 })();
 
@@ -583,7 +589,7 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
 
     const needle = foldKana(query);
     const walker = document.createTreeWalker(searchScope, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentNode.closest('.heart-filter, .summary-btn, .toc') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.parentNode.closest('.heart-filter, .summary-btn, .toc, .to-top') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const textNodes = [];
     let node;
@@ -992,7 +998,6 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
     // templateにdata-titleがあれば、モーダルの見出しを差し替える
     if (summaryTitle) summaryTitle.textContent = template.dataset.title || defaultTitle;
     summaryBody.replaceChildren(template.content.cloneNode(true));
-    renderEventLegend(summaryBody);
     summaryDialog.showModal();
     summaryBody.scrollTop = 0;
   });

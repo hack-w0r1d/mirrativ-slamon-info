@@ -17,7 +17,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=1.6.9">
+    <link rel="stylesheet" href="style.css?v=1.7.0">
     <title>スラモン攻略メモ｜Mirrativ スラモンの育成・イベント・ボス討伐情報</title>
     <meta name="description" content="Mirrativのライブゲーム「スラモン」の攻略メモ。選択イベントの選択肢と報酬、トレーニング、アイテム、試験、スキル、加護、モンスター、ボス討伐のステータスをまとめています。">
     <link rel="canonical" href="https://slamon-info.cieln.com/">
@@ -37,10 +37,10 @@
 
   <body>
     <div class="memo">
-      <div class="ticker" role="region" aria-label="お知らせ">
-        <div class="ticker__track">【新着アップデート情報】12/15〜家具40種追加🏠 新機能「写真モード」📸 次回のセンバツバトルは「ベルチャカップ」🏆</div>
-      </div>
       <h1>スラモン攻略メモ</h1>
+      <div class="ticker" role="region" aria-label="お知らせ">
+        <div class="ticker__track">【新着アップデート情報】12/15〜家具40種追加🏠 新機能「写真モード」📸 次回のセンバツバトルは「ベルチャカップ」12/21〜12/27 🏆</div>
+      </div>
 
       <div class="sticky-settings" id="stickySettings">
         <div class="player-settings" id="playerSettings">
@@ -71,11 +71,11 @@
           <button type="button" class="tabs__btn" role="tab" id="tab-btn-blessing" aria-controls="tab-panel-blessing" aria-selected="false" data-subtab="blessing">加護</button>
         </div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-event" role="tabpanel" aria-labelledby="tab-btn-event" data-tab-panel="event">
-          <button type="button" class="summary-btn" data-summary="event">💡攻略のまとめ</button><br>
+          <button type="button" class="summary-btn" data-summary="event">💡このページの使い方</button><br>
           <br>
           <div id="eventChoiceList">
-            <div class="event-list-header">
-              <h2 class="section-title">選択イベント一覧</h2>
+            <div class="section-header">
+              <h2 class="section-title">基本イベント一覧</h2>
               <button type="button" class="heart-filter" id="heartOnlyToggle" aria-pressed="false">♥️のみ表示する</button>
             </div>
             <table class="event-table">
@@ -198,8 +198,8 @@
                   <td class="event-choice"><span class="event-choice__name">全身全霊</span><span class="event-choice__effect">🔀+3 or 🔥-6</span></td>
                   <td class="event-choice"><span class="event-choice__name">バランス</span><span class="event-choice__effect">🔀+2</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">銀世界</th>
+                <tr data-season="winter">
+                  <th scope="row"><span class="season-badge">❄️冬限定</span>銀世界</th>
                   <td class="event-choice"><span class="event-choice__name">雪合戦をする</span><span class="event-choice__effect">🔀+8</span></td>
                   <td class="event-choice"><span class="event-choice__name">雪だるまをつくる</span><span class="event-choice__effect">♥️+5</span></td>
                 </tr>
@@ -213,13 +213,13 @@
                   <td class="event-choice"><span class="event-choice__name">休ませる</span><span class="event-choice__effect">♥️+2</span></td>
                   <td class="event-choice"><span class="event-choice__name">お散歩する</span><span class="event-choice__effect">♥️+2</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">凍えるような寒さ</th>
+                <tr data-season="winter">
+                  <th scope="row"><span class="season-badge">❄️冬限定</span>凍えるような寒さ</th>
                   <td class="event-choice"><span class="event-choice__name">温かくして短時間</span><span class="event-choice__effect">♥️+3</span></td>
                   <td class="event-choice"><span class="event-choice__name">寒さに耐えて鍛える</span><span class="event-choice__effect">未確認</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">寒さで元気がない</th>
+                <tr data-season="winter">
+                  <th scope="row"><span class="season-badge">❄️冬限定</span>寒さで元気がない</th>
                   <td class="event-choice"><span class="event-choice__name">温かいものを与える</span><span class="event-choice__effect">♥️+3</span></td>
                   <td class="event-choice"><span class="event-choice__name">暖かい場所で休息</span><span class="event-choice__effect">♥️+4</span></td>
                 </tr>
@@ -283,8 +283,8 @@
                   <td class="event-choice"><span class="event-choice__name">一緒に</span><span class="event-choice__effect">🔥+10</span></td>
                   <td class="event-choice"><span class="event-choice__name">真似する</span><span class="event-choice__effect">🔀+3 or 🔀-2</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">夏のフルーツ</th>
+                <tr data-season="summer">
+                  <th scope="row"><span class="season-badge">☀️夏限定</span>夏のフルーツ</th>
                   <td class="event-choice"><span class="event-choice__name">黄色いフルーツ</span><span class="event-choice__effect">♥️+5</span></td>
                   <td class="event-choice"><span class="event-choice__name">紫のフルーツ</span><span class="event-choice__effect">未確認</span></td>
                 </tr>
@@ -362,23 +362,8 @@
             </table>
           </div>
           <br>
-          <h2 class="section-title">メタボ専用イベント</h2>
-          <table class="event-table">
-            <thead>
-              <tr><th>イベント</th><th>選択肢1</th><th>選択肢2</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">おやつに飽きた</th>
-                <td class="event-choice"><span class="event-choice__name">ご飯少なく</span><span class="event-choice__effect">🔥-3</span></td>
-                <td class="event-choice"><span class="event-choice__name">種類変える</span><span class="event-choice__effect">🔥+3🍪+8</span></td>
-              </tr>
-            </tbody>
-          </table>
-          メタボ状態の特訓終了時🩷-5<br>
-          <br>
           <div id="eventCharacterList">
-            <h2 class="section-title">キャラクターイベント</h2>
+            <h2 class="section-title">キャラクターイベント一覧</h2>
             <table class="event-table">
               <thead>
                 <tr><th>イベント</th><th>選択肢1</th><th>選択肢2</th></tr>
@@ -404,8 +389,8 @@
                   <td class="event-choice"><span class="event-choice__name">メモを取る</span><span class="event-choice__effect">🔀+3</span></td>
                   <td class="event-choice"><span class="event-choice__name">実演してもらう</span><span class="event-choice__effect">🔀+3 or 🔥-10</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">レント<br>積もってる</th>
+                <tr data-season="winter">
+                  <th scope="row"><span class="season-badge">❄️冬限定</span>レント<br>積もってる</th>
                   <td class="event-choice"><span class="event-choice__name">快く手伝う</span><span class="event-choice__effect">♥️+5</span></td>
                   <td class="event-choice"><span class="event-choice__name">足腰の特訓にする</span><span class="event-choice__effect">🔀+8</span></td>
                 </tr>
@@ -472,6 +457,21 @@
             </tbody>
           </table>
           *25本中13本以上打ち返せば成功<br>
+          <br>
+          <h2 class="section-title">メタボ専用イベント</h2>
+          <table class="event-table">
+            <thead>
+              <tr><th>イベント</th><th>選択肢1</th><th>選択肢2</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">おやつに飽きた</th>
+                <td class="event-choice"><span class="event-choice__name">ご飯少なく</span><span class="event-choice__effect">🔥-3</span></td>
+                <td class="event-choice"><span class="event-choice__name">種類変える</span><span class="event-choice__effect">🔥+3🍪+8</span></td>
+              </tr>
+            </tbody>
+          </table>
+          メタボ状態の特訓終了時🩷-5<br>
           <br>
           <h2 class="section-title">スキン限定イベント</h2>
           <table class="event-table">
@@ -757,15 +757,23 @@
       </div>
     </template>
 
-    <template id="summary-event">
-      ・基本的に♥️を獲得できる選択肢を選んだほうが育成の選択肢が広がるのでおすすめです<br>
-      <br>
+    <template id="summary-event" data-title="💡このページの使い方">
+      <p class="about-lead">育成中に発生する各イベントの<strong>選択肢と結果</strong>の一覧をまとめたページです。</p>
+
       <h3 class="section-title">各絵文字の意味</h3>
-      ♥️ハート🍪メタボ<br>
-      *️⃣全ステータス<br><br>
-      <span data-event-legend="stats">🩷HP🗡️攻撃🛡守備💨素早さ</span><br>
-      <span data-event-legend="random">🔀上記4つのうちランダムに1つ</span><span data-event-legend="unchanged"></span><br>
-      (タップで確認可能)
+      <ul class="about-legend">
+        <li class="about-legend__half"><span class="about-legend__icon">♥️</span>ハート数</li>
+        <li class="about-legend__half"><span class="about-legend__icon">🍪</span>メタボ値</li>
+        <li class="about-legend__full"><span class="about-legend__icon">*️⃣</span>全ステータス</li>
+        <li><span class="about-legend__icon">🩷</span>HP</li>
+        <li><span class="about-legend__icon">🗡️</span>攻撃</li>
+        <li><span class="about-legend__icon">🛡️</span>守備</li>
+        <li><span class="about-legend__icon">💨</span>素早さ</li>
+        <li class="about-legend__full about-legend__random"><span class="about-legend__icon">🔀</span>ランダムなステータス1つ*</li>
+      </ul>
+      <p class="about-note">*育成モンスターによってどのステータスから選ばれるのかが変わります。絵文字をタップすることで詳細を確認できます。</p>
+
+      <p class="about-tip"><span aria-hidden="true">🔍</span>キーワード検索はイベント名・選択肢ともに対応しています。</p>
     </template>
 
     <template id="summary-training">
@@ -805,12 +813,12 @@
       <p class="about-warning">⚠️加護Lv.はシーズンが変わると<br>全て<strong>Lv.1にリセット</strong>されます</p>
     </template>
 
-    <script src="skillData.js?v=1.6.9"></script>
-    <script src="trainerData.js?v=1.6.9"></script>
-    <script src="monsterData.js?v=1.6.9"></script>
-    <script src="monsterCard.js?v=1.6.9"></script>
-    <script src="bossData.js?v=1.6.9"></script>
-    <script src="script.js?v=1.6.9"></script>
+    <script src="skillData.js?v=1.7.0"></script>
+    <script src="trainerData.js?v=1.7.0"></script>
+    <script src="monsterData.js?v=1.7.0"></script>
+    <script src="monsterCard.js?v=1.7.0"></script>
+    <script src="bossData.js?v=1.7.0"></script>
+    <script src="script.js?v=1.7.0"></script>
 
   </body>
 </html>
