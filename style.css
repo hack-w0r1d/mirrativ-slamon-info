@@ -1565,3 +1565,133 @@ th[aria-sort="ascending"] .boss-sort-btn::after {
   height: 24px;
   object-fit: contain;
 }
+
+/* アイテム画像と個数(「像の画像 × n」)は途中で折り返さない */
+.item-count {
+  white-space: nowrap;
+}
+
+.item-count .reward-item {
+  vertical-align: middle;
+}
+
+.bless-card__cost .reward-item,
+.bless-calc__total .reward-item {
+  width: 20px;
+  height: 20px;
+}
+
+/* 加護Lv.UPの条件表。ゴルの段階は銅色、金のぶる太像の段階は金色で塗り分ける */
+.bless-table {
+  width: 100%;
+  margin: 8px 0 12px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 14px;
+  white-space: normal;
+}
+
+.bless-table th,
+.bless-table td {
+  height: 36px;
+  padding: 2px 6px;
+  text-align: center;
+}
+
+.bless-table thead th {
+  height: auto;
+  padding: 4px 6px;
+  color: #999;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.bless-table tbody tr {
+  --accent: #e08a3c;
+  --tint: rgba(224, 138, 60, 0.28);
+}
+
+.bless-table tbody tr.bless-row--statue {
+  --accent: #ffd54a;
+  --tint: rgba(255, 213, 74, 0.28);
+}
+
+.bless-table tbody th {
+  border-radius: 8px 0 0 8px;
+  box-shadow: inset 4px 0 0 var(--accent);
+  white-space: nowrap;
+}
+
+.bless-table tbody td {
+  border-radius: 0 8px 8px 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.bless-table tbody th {
+  background: #161616;
+}
+
+/* 必要量の列に帯を引く(長さは必要量の割合)。Safariでもずれないよう、行ではなくセルに付ける */
+.bless-table tbody td {
+  background: linear-gradient(90deg, var(--tint) var(--ratio), transparent var(--ratio)) #161616;
+}
+
+.bless-table__arrow {
+  display: inline-block;
+  margin: 0 6px;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.bless-table .reward-item {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 4px rgba(255, 213, 74, 0.55));
+}
+
+/* 最後の1段階(Lv.MAX)は金色の枠と光の流れで強調する */
+.bless-table tbody .bless-row--max th {
+  background: #3a2a00;
+}
+
+.bless-table tbody .bless-row--max td {
+  background: linear-gradient(110deg, #3a2a00 30%, #8a6a10 50%, #3a2a00 70%);
+  background-size: 250% 100%;
+  border-right: 1px solid #ffd54a;
+  animation: bless-max-shine 3s linear infinite;
+}
+
+.bless-table tbody .bless-row--max th,
+.bless-table tbody .bless-row--max td {
+  border-top: 1px solid #ffd54a;
+  border-bottom: 1px solid #ffd54a;
+}
+
+.bless-table tfoot th,
+.bless-table tfoot td {
+  border-top: 1px dashed #444;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.bless-table tfoot th {
+  color: orange;
+}
+
+@keyframes bless-max-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -66.6% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bless-table tbody .bless-row--max td {
+    animation: none;
+  }
+}

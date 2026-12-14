@@ -155,6 +155,55 @@ function getStickyBarsHeight() {
 
 const SKILL_ORIGIN_KEY = 'skillGroups:origin';
 
+// アイテム画像(ボス討伐の報酬表と、加護の条件表・必要量計算で使う)
+const ITEMS = {
+  statue: { name: '金のぶる太像', src: 'images/items/buruta-statue-gold.png' },
+  egg: { name: 'タマゴ', src: 'images/items/egg.png' },
+  silverEgg: { name: '銀のタマゴ', src: 'images/items/egg-silver.png' },
+  goldEgg: { name: '金のタマゴ', src: 'images/items/egg-gold.png' },
+};
+
+function createItemImage(key) {
+  const { name, src } = ITEMS[key];
+  const img = document.createElement('img');
+  img.className = 'reward-item';
+  img.alt = name;
+  img.title = name;
+  img.loading = 'lazy';
+  // 画像が読み込めない場合はアイテム名を表示する
+  img.addEventListener('error', () => img.replaceWith(name));
+  img.src = src;
+  return img;
+}
+
+// 育成とモンスターの「スキル」タブに、共通の中身(バトル/パッシブの切り替え)を組み立てる
+// スキル一覧の描画や3階層目のタブの設定より前に実行する必要がある
+(function () {
+  const template = document.getElementById('skillTabsTemplate');
+  if (!template) return;
+
+  document.querySelectorAll('[data-skill-groups-id]').forEach((panel) => {
+    const prefix = panel.dataset.tabPanel;
+    const content = template.content.cloneNode(true);
+
+    content.querySelectorAll('[data-skill-tab]').forEach((btn) => {
+      const name = `${prefix}-${btn.dataset.skillTab}`;
+      btn.id = `tab-btn-${name}`;
+      btn.dataset.thirdtab = name;
+      btn.setAttribute('aria-controls', `tab-panel-${name}`);
+    });
+    content.querySelectorAll('[data-skill-panel]').forEach((el) => {
+      const name = `${prefix}-${el.dataset.skillPanel}`;
+      el.id = `tab-panel-${name}`;
+      el.dataset.tabPanel = name;
+      el.setAttribute('aria-labelledby', `tab-btn-${name}`);
+    });
+    content.querySelector('.skill-groups').id = panel.dataset.skillGroupsId;
+
+    panel.appendChild(content);
+  });
+})();
+
 // スキルの種類ごとの一覧を描画する(育成とモンスターの両方のスキルタブで使う)
 function renderSkillGroups(groupsEl) {
   if (typeof SKILL_DATA === 'undefined') return;
@@ -254,26 +303,6 @@ document.querySelectorAll('.skill-groups').forEach(renderSkillGroups);
     { key: 'win', label: '勝利', note: '(生還<wbr>ボーナスなし)' },
     { key: 'lose', label: '失敗', note: '' },
   ];
-  const ITEMS = {
-    statue: { name: '金のぶる太像', src: 'images/items/buruta-statue-gold.png' },
-    egg: { name: 'タマゴ', src: 'images/items/egg.png' },
-    silverEgg: { name: '銀のタマゴ', src: 'images/items/egg-silver.png' },
-    goldEgg: { name: '金のタマゴ', src: 'images/items/egg-gold.png' },
-  };
-
-  function createItemImage(key) {
-    const { name, src } = ITEMS[key];
-    const img = document.createElement('img');
-    img.className = 'reward-item';
-    img.alt = name;
-    img.title = name;
-    img.loading = 'lazy';
-    // 画像が読み込めない場合はアイテム名を表示する
-    img.addEventListener('error', () => img.replaceWith(name));
-    img.src = src;
-    return img;
-  }
-
   // 折り返しても「or」が行末に残らないよう、「or」と次の候補はまとめる
   function createChoices(choices) {
     return choices.map((choice, i) => {
@@ -1040,13 +1069,13 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
   updateStickyOffsets();
 })();
 
-// 加護Lv.UP必要量計算
+// 加護Lv.UPの条件表と必要量計算
 (function () {
   const grid = document.getElementById('blessCalcGrid');
   const totalEl = document.getElementById('blessCalcTotal');
   if (!grid || !totalEl) return;
 
-  // 【加護Lv.Upに必要な条件】と同じ内容（ゴルはLv.1〜8、以降はLv.9から順に金ぶる1,2,3…）
+  // 条件表と必要量計算で共通の必要量（ゴルはLv.1〜8、以降はLv.9から順に金のぶる太像1,2,3…）
   const GOLD_COSTS = [100, 500, 1000, 1500, 2000, 3000, 4000, 5000];
 
   // 現在のLv.から次のLv.に上げるために必要な量
@@ -1065,9 +1094,81 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
     return total;
   }
 
-  function formatCost(cost) {
-    return `${cost.gold.toLocaleString()}G + 金ぶる${cost.statue}個`;
+  // 「金のぶる太像の画像 × n」
+  function createStatueCount(count) {
+    const span = document.createElement('span');
+    span.className = 'item-count';
+    span.append(createItemImage('statue'), ` × ${count}`);
+    return span;
   }
+
+  function createGold(gold) {
+    const span = document.createElement('span');
+    span.className = 'item-count';
+    span.textContent = `${gold.toLocaleString('ja-JP')}G`;
+    return span;
+  }
+
+  // ゴルと像の両方を並べる(合計の表示用)
+  function createCostNodes(cost) {
+    return [createGold(cost.gold), ' + ', createStatueCount(cost.statue)];
+  }
+
+  function renderCostTable() {
+    const container = document.getElementById('blessCostTable');
+    if (!container) return;
+
+    const max = PlayerSettings.BLESSING_MAX;
+    const table = document.createElement('table');
+    table.className = 'bless-table';
+    table.innerHTML = '<thead><tr><th scope="col">加護Lv.</th><th scope="col">必要量</th></tr></thead>';
+
+    const tbody = document.createElement('tbody');
+    for (let lv = 1; lv < max; lv++) {
+      const cost = getUpCost(lv);
+      const tr = document.createElement('tr');
+      tr.className = cost.statue ? 'bless-row--statue' : 'bless-row--gold';
+      if (lv + 1 === max) tr.classList.add('bless-row--max');
+      // 必要量が多いほど背景の帯を長くする(同じ種類の中での割合)
+      const ratio = cost.statue ? cost.statue / (max - 1 - GOLD_COSTS.length) : cost.gold / GOLD_COSTS[GOLD_COSTS.length - 1];
+      tr.style.setProperty('--ratio', `${Math.round(ratio * 100)}%`);
+
+      const th = document.createElement('th');
+      th.scope = 'row';
+      const arrow = document.createElement('span');
+      arrow.className = 'bless-table__arrow';
+      arrow.textContent = '▶︎';
+      th.append(PlayerSettings.levelLabel(lv), arrow, PlayerSettings.levelLabel(lv + 1));
+
+      const td = document.createElement('td');
+      td.appendChild(cost.statue ? createStatueCount(cost.statue) : createGold(cost.gold));
+
+      tr.append(th, td);
+      tbody.appendChild(tr);
+    }
+
+    const tfoot = document.createElement('tfoot');
+    const perStat = calcCost(1, max);
+    const count = BLESSING_STAT_INFO.length;
+    [
+      ['各Lv.MAXまで', perStat],
+      ['全Lv.MAXまで', { gold: perStat.gold * count, statue: perStat.statue * count }],
+    ].forEach(([label, cost]) => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = label;
+      const td = document.createElement('td');
+      td.append(...createCostNodes(cost));
+      tr.append(th, td);
+      tfoot.appendChild(tr);
+    });
+
+    table.append(tbody, tfoot);
+    container.replaceChildren(table);
+  }
+
+  renderCostTable();
 
   const targets = {};
 
@@ -1124,12 +1225,12 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
       select.value = target;
 
       const cost = calcCost(current, target);
-      costEl.textContent = formatCost(cost);
+      costEl.replaceChildren(...createCostNodes(cost));
       total.gold += cost.gold;
       total.statue += cost.statue;
     });
 
-    totalEl.textContent = `合計　${formatCost(total)}`;
+    totalEl.replaceChildren('合計　', ...createCostNodes(total));
   }
 
   PlayerSettings.subscribe(render);

@@ -17,7 +17,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css?v=1.6.7">
+    <link rel="stylesheet" href="style.css?v=1.6.8">
     <title>スラモン攻略メモ｜Mirrativ スラモンの育成・イベント・ボス討伐情報</title>
     <meta name="description" content="Mirrativのライブゲーム「スラモン」の攻略メモ。選択イベントの選択肢と報酬、トレーニング、アイテム、試験、スキル、加護、モンスター、ボス討伐のステータスをまとめています。">
     <link rel="canonical" href="https://slamon-info.cieln.com/">
@@ -591,18 +591,7 @@
           残り1ターンの表示が出た時点で終了です。<br>
           <br>
         </div>
-        <div class="tabs__panel tabs__panel--sub" id="tab-panel-skill" role="tabpanel" aria-labelledby="tab-btn-skill" data-tab-panel="skill" hidden>
-          【パッシブスキル】<br>
-          ・各ステータスの心得の♥️消費数<br>
-          ▶︎Lv.1 ♥️-5 / Lv.2 ♥️-10 / Lv.3 ♥️-20<br>
-          ・各ステータスの心得の上昇数値*<br>
-          ▶︎Lv.1 +10 / Lv.2 +10 / Lv.3 +10<br>
-          *魔法攻撃/防御の心得のみ<br>
-          ▶︎Lv.1 +20 / Lv.2 +15 / Lv.3 +15<br>
-          <br>
-          【各バトルスキルの詳細】<br>
-          <div class="skill-groups" id="skillGroups"></div>
-        </div>
+        <div class="tabs__panel tabs__panel--sub" id="tab-panel-skill" role="tabpanel" aria-labelledby="tab-btn-skill" data-tab-panel="skill" data-skill-groups-id="skillGroups" hidden></div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-blessing" role="tabpanel" aria-labelledby="tab-btn-blessing" data-tab-panel="blessing" hidden>
           <button type="button" class="summary-btn" data-summary="blessing">💡攻略のまとめ</button><br>
           <br>
@@ -616,27 +605,7 @@
           </div>
           <br>
           【加護Lv.Upに必要な条件】<br>
-          Lv.1 100G<br>
-          Lv.2 500G<br>
-          Lv.3 1000G<br>
-          Lv.4 1500G<br>
-          Lv.5 2000G<br>
-          Lv.6 3000G<br>
-          Lv.7 4000G<br>
-          Lv.8 5000G<br>
-          Lv.9 金ぶる1<br>
-          Lv.10 金ぶる2<br>
-          Lv.11 金ぶる3<br>
-          Lv.12 金ぶる4<br>
-          Lv.13 金ぶる5<br>
-          Lv.14 金ぶる6<br>
-          Lv.15 金ぶる7<br>
-          Lv.16 金ぶる8<br>
-          Lv.17 金ぶる9<br>
-          Lv.MAX<br>
-          <br>
-          各Lv.MAXまでに必要な17,100G、金ぶる45個<br>
-          全Lv.MAXまでに必要な68,400G、金ぶる180個<br>
+          <div id="blessCostTable"></div>
         </div>
       </div>
 
@@ -651,25 +620,7 @@
           【各モンスターの詳細】<br>
           <div class="monster-card-grid" id="monsterDetailList"></div>
         </div>
-        <div class="tabs__panel tabs__panel--sub" id="tab-panel-monster-skill" role="tabpanel" aria-labelledby="tab-btn-monster-skill" data-tab-panel="monster-skill" hidden>
-          <div class="tabs__nav tabs__nav--third" role="tablist">
-            <button type="button" class="tabs__btn is-active" role="tab" id="tab-btn-monster-skill-battle" aria-controls="tab-panel-monster-skill-battle" aria-selected="true" data-thirdtab="monster-skill-battle">バトルスキル</button>
-            <button type="button" class="tabs__btn" role="tab" id="tab-btn-monster-skill-passive" aria-controls="tab-panel-monster-skill-passive" aria-selected="false" data-thirdtab="monster-skill-passive">パッシブスキル</button>
-          </div>
-          <div class="tabs__third-panel" id="tab-panel-monster-skill-battle" role="tabpanel" aria-labelledby="tab-btn-monster-skill-battle" data-tab-panel="monster-skill-battle">
-            【各バトルスキルの詳細】<br>
-            <div class="skill-groups" id="monsterSkillGroups"></div>
-          </div>
-          <div class="tabs__third-panel" id="tab-panel-monster-skill-passive" role="tabpanel" aria-labelledby="tab-btn-monster-skill-passive" data-tab-panel="monster-skill-passive" hidden>
-            【パッシブスキル】<br>
-            ・各ステータスの心得の♥️消費数<br>
-            ▶︎Lv.1 ♥️-5 / Lv.2 ♥️-10 / Lv.3 ♥️-20<br>
-            ・各ステータスの心得の上昇数値*<br>
-            ▶︎Lv.1 +10 / Lv.2 +10 / Lv.3 +10<br>
-            *魔法攻撃/防御の心得のみ<br>
-            ▶︎Lv.1 +20 / Lv.2 +15 / Lv.3 +15<br>
-          </div>
-        </div>
+        <div class="tabs__panel tabs__panel--sub" id="tab-panel-monster-skill" role="tabpanel" aria-labelledby="tab-btn-monster-skill" data-tab-panel="monster-skill" data-skill-groups-id="monsterSkillGroups" hidden></div>
         <div class="tabs__panel tabs__panel--sub" id="tab-panel-monster-status" role="tabpanel" aria-labelledby="tab-btn-monster-status" data-tab-panel="monster-status" hidden>
           【モンスターの初期ステータス一覧】<br>
           <div id="monsterStatusTable"></div>
@@ -785,6 +736,27 @@
       </div>
     </dialog>
 
+    <!-- 育成とモンスターの「スキル」タブの共通の中身。idやdata-thirdtabはscript.jsで付ける -->
+    <template id="skillTabsTemplate">
+      <div class="tabs__nav tabs__nav--third" role="tablist">
+        <button type="button" class="tabs__btn is-active" role="tab" aria-selected="true" data-skill-tab="battle">バトルスキル</button>
+        <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-skill-tab="passive">パッシブスキル</button>
+      </div>
+      <div class="tabs__third-panel" role="tabpanel" data-skill-panel="battle">
+        【各バトルスキルの詳細】<br>
+        <div class="skill-groups"></div>
+      </div>
+      <div class="tabs__third-panel" role="tabpanel" data-skill-panel="passive" hidden>
+        【パッシブスキル】<br>
+        ・各ステータスの心得の♥️消費数<br>
+        ▶︎Lv.1 ♥️-5 / Lv.2 ♥️-10 / Lv.3 ♥️-20<br>
+        ・各ステータスの心得の上昇数値*<br>
+        ▶︎Lv.1 +10 / Lv.2 +10 / Lv.3 +10<br>
+        *魔法攻撃/防御の心得のみ<br>
+        ▶︎Lv.1 +20 / Lv.2 +15 / Lv.3 +15<br>
+      </div>
+    </template>
+
     <template id="summary-event">
       ・基本的に♥️を獲得できる選択肢を選んだほうが育成の選択肢が広がるのでおすすめです<br>
       <br>
@@ -823,12 +795,12 @@
       ・Lv.17とLv.MAXではトレーニング効果に差があるため可能ならLv.MAXに強化する
     </template>
 
-    <script src="skillData.js?v=1.6.7"></script>
-    <script src="trainerData.js?v=1.6.7"></script>
-    <script src="monsterData.js?v=1.6.7"></script>
-    <script src="monsterCard.js?v=1.6.7"></script>
-    <script src="bossData.js?v=1.6.7"></script>
-    <script src="script.js?v=1.6.7"></script>
+    <script src="skillData.js?v=1.6.8"></script>
+    <script src="trainerData.js?v=1.6.8"></script>
+    <script src="monsterData.js?v=1.6.8"></script>
+    <script src="monsterCard.js?v=1.6.8"></script>
+    <script src="bossData.js?v=1.6.8"></script>
+    <script src="script.js?v=1.6.8"></script>
 
   </body>
 </html>
