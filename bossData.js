@@ -146,7 +146,7 @@ const BOSS_REWARD_DATA = [
     label: 'ボス',
     results: [
       { gold: 100, statue: 0, eggs: ['egg', 'silverEgg', 'goldEgg'] },
-      { gold: 50, statue: 0, eggs: [] },
+      { gold: 50, statue: 0, eggs: ['egg'], chance: true },
       { gold: 10, statue: 0, eggs: ['egg'], chance: true },
     ],
   },
