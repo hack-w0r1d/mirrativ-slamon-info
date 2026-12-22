@@ -55,37 +55,45 @@ nav.footer__links {
   overflow: hidden;
   padding: 3px 0;
   margin-bottom: 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: bold;
   white-space: nowrap;
+  /* スマホのブラウザが一部の文字サイズだけを自動調整しないようにする */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
 
-/* 文章は右端の外から始まり、左端の外まで流れたら最初に戻る。速さは animation の秒数で調整 */
+/* 文章は右端の外から始まり、左端の外まで流れたら最初に戻る。速さは script.js の SPEED で調整 */
 .ticker__track {
   display: inline-block;
   padding-left: 100%;
   animation: ticker-scroll 20s linear infinite;
 }
 
-/* 見出しは白、続く項目は3色を順番に繰り返すので、項目の増減はHTMLの<span>だけでよい */
+/* 色は<span>のクラスで指定する(ticker--yellow / orange / pink / blue)。指定なしは白。
+   <span>は何個でもよく、なくても表示できる */
+.ticker__track,
 .ticker__track span {
-  color: #ffb020;
   text-shadow: 0 0 8px currentColor;
 }
 
-.ticker__track span:nth-child(3n) {
+.ticker__track span.ticker__title,
+.ticker__track span.ticker--yellow {
+  color: yellow;
+}
+
+.ticker__track span.ticker--orange {
+  color: #ffb020;
+}
+
+.ticker__track span.ticker--pink {
   color: #ff8fd0;
 }
 
-.ticker__track span:nth-child(3n + 1) {
+.ticker__track span.ticker--blue {
   color: #6fd0ff;
-}
-
-.ticker__track span.ticker__title {
-  color: yellow;
-  text-shadow: 0 0 8px currentColor;
 }
 
 .ticker__track span + span {
@@ -716,7 +724,7 @@ nav.footer__links {
   touch-action: manipulation;
 }
 
-/* 他のピル型ボタン(.tabs__btn / .to-top)と形・色をそろえる。ONのときは♥らしいピンクで、鼓動のように光る */
+/* 他のピル型ボタン(.tabs__btn / .to-top)と形・色をそろえる。ONのときは♥らしいピンクで、ゆっくり灯るように光る */
 .heart-filter {
   flex: none;
   min-height: 32px;
@@ -737,20 +745,18 @@ nav.footer__links {
   color: #3a0a1f;
   border-color: #ff9ac8;
   font-weight: bold;
-  animation: heart-beat 1.6s ease-in-out infinite;
+  animation: heart-glow 3s ease-in-out infinite alternate;
 }
 
-/* 1.6秒に1回、ドクンと光って少し膨らむ */
-@keyframes heart-beat {
-  0%,
-  30%,
-  100% {
-    box-shadow: none;
-    transform: scale(1);
+/* 3秒かけて明るくなり、3秒かけて戻る */
+@keyframes heart-glow {
+  from {
+    box-shadow: 0 0 0 rgba(255, 111, 168, 0);
+    filter: brightness(0.92);
   }
-  12% {
-    box-shadow: 0 0 10px rgba(255, 111, 168, 0.9);
-    transform: scale(1.06);
+  to {
+    box-shadow: 0 0 12px rgba(255, 111, 168, 0.8);
+    filter: brightness(1.08);
   }
 }
 
@@ -762,13 +768,13 @@ nav.footer__links {
   background: #000;
 }
 
+/* 1段目: 育成モンスター名 / 2段目: 画像・加護Lv.(2×2)・設定ボタン */
 .player-settings {
   width: 100%;
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  gap: 8px 10px;
   margin: 0;
   padding: 10px 12px;
   background: #141414;
@@ -779,47 +785,80 @@ nav.footer__links {
   text-align: left;
 }
 
+.player-settings__row {
+  grid-column: 1 / -1;
+}
+
 .player-settings__image {
   display: block;
-  width: 44px;
-  flex: none;
 }
 
-.player-settings__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
+.player-settings__image .monster-image {
+  display: block;
+  width: 100%;
 }
 
-/* 加護Lv.は2×2で並べる */
+/* 高さは左の画像にそろう */
 .player-settings__blessings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
 
-.player-settings__blessings span {
-  padding: 2px 0;
+/* 絵文字は左の固定幅の列に置き、Lv.の書き出し位置もそろえる */
+.player-settings__blessings > span {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  padding: 0 4px 0 6px;
   background: #1f1f1f;
   border: 1px solid #333;
   border-radius: 6px;
   font-size: 12px;
-  text-align: center;
   white-space: nowrap;
 }
 
-/* バー全体ではなく「⚙️設定」の文字だけを押せるようにする(誤タップ防止) */
+.player-settings__blessings > span > span:first-child {
+  text-align: center;
+}
+
+.player-settings__blessings > span > span:last-child {
+  justify-self: center;
+  width: 3.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* バー全体ではなくこのボタンだけを押せるようにする(誤タップ防止) */
 .player-settings__edit {
+  align-self: center;
+  width: 40px;
+  height: 40px;
   padding: 0;
   background: none;
   border: none;
-  color: orange;
-  font: inherit;
-  font-size: 12px;
-  white-space: nowrap;
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+/* 幅の狭い端末では、Lv.が絵文字に重ならないように詰める */
+@media (max-width: 359px) {
+  .player-settings {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 8px 6px;
+  }
+
+  .player-settings__blessings > span {
+    grid-template-columns: 16px minmax(0, 1fr);
+    padding: 0 0 0 4px;
+    font-size: 11px;
+  }
+
+  .player-settings__edit {
+    width: 34px;
+  }
 }
 
 .summary-btn {

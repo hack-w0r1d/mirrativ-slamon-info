@@ -68,9 +68,6 @@ const PlayerSettings = (function () {
     getBlessing(key) {
       return state.blessing[key];
     },
-    blessingText() {
-      return BLESSING_STAT_INFO.map((stat) => `${stat.emoji}${levelLabel(state.blessing[stat.key])}`).join(' ');
-    },
     setMonster(name) {
       state.monster = name;
       save(MONSTER_STORAGE_KEY, name);
@@ -966,9 +963,17 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
       monsterImage.replaceChildren(...(current ? [createMonsterImage(current)] : []));
     }
     if (monsterLabel) monsterLabel.textContent = PlayerSettings.monster;
-    if (blessingLabel) blessingLabel.replaceChildren(...PlayerSettings.blessingText().split(' ').map(
-      (text) => Object.assign(document.createElement('span'), { textContent: text })));
-    });
+    // 絵文字とLv.を別の要素にして、CSSで位置をそろえる
+    if (blessingLabel) {
+      blessingLabel.replaceChildren(...BLESSING_STAT_INFO.map((stat) => {
+        const item = document.createElement('span');
+        const level = PlayerSettings.levelLabel(PlayerSettings.getBlessing(stat.key));
+        item.append(...[stat.emoji, level].map(
+          (textContent) => Object.assign(document.createElement('span'), { textContent })));
+        return item;
+      }));
+    }
+  });
 
   const dialog = document.getElementById('settingsDialog');
   if (!dialog) return;
@@ -1649,4 +1654,17 @@ document.querySelectorAll('#tab-panel-boss-info a[href^="skill.html"]').forEach(
 
   container.appendChild(table);
   render();
+})();
+
+// テロップは文章の長さに関わらず同じ速さで流す
+(function () {
+  const track = document.querySelector('.ticker__track');
+  if (!track || typeof ResizeObserver === 'undefined') return;
+
+  const SPEED = 50; // 1秒間に流れる距離(px)。大きいほど速い
+
+  // 文章の長さや画面の幅が変わるたびに、1周の秒数を計算し直す
+  new ResizeObserver(() => {
+    track.style.animationDuration = `${track.offsetWidth / SPEED}s`;
+  }).observe(track);
 })();
